@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Black Dog Fabrication | Luxury Architectural Fabrication</title>
+    <meta
+      name="description"
+      content="Black Dog Fabrication builds custom architectural statement pieces for high-end residential spaces across Prescott, Sedona, Verde Valley, and Northern Arizona."
+    />
+    <style>
+      :root {
+        --black: #050505;
+        --charcoal: #0c0b0a;
+        --steel: #171b1b;
+        --steel-soft: #252929;
+        --walnut: #3e2115;
+        --walnut-light: #754020;
+        --copper: #b67a32;
+        --copper-soft: #d09348;
+        --ivory: #e8ded0;
+        --bone: #c8bbaa;
+        --muted: #918679;
+        --line: rgba(232, 222, 208, 0.14);
+        --max: 1200px;
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--black);
+        color: var(--ivory);
+        font-family:
+          "Sora", "Exo 2", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      img,
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        border-bottom: 1px solid rgba(232, 222, 208, 0.1);
+        background: rgba(5, 5, 5, 0.88);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav-wrap {
+        width: min(var(--max), calc(100% - 36px));
+        min-height: 78px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: clamp(18px, 3vw, 44px);
+      }
+
+      .brand {
+        flex: 1 1 auto;
+        display: inline-flex;
+        align-items: center;
+        min-width: 174px;
+      }
+
+      .brand img,
+      .footer-logo {
+        object-fit: contain;
+        filter: invert(1) brightness(1.5) contrast(1.08);
+        mix-blend-mode: screen;
+      }
+
+      .brand img {
+        width: clamp(154px, 21vw, 230px);
+        aspect-ratio: 1170 / 656;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: clamp(18px, 3vw, 38px);
+        color: var(--bone);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .nav-links a {
+        position: relative;
+        white-space: nowrap;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -8px;
+        height: 1px;
+        background: var(--copper);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 180ms ease;
+      }
+
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 22px;
+        border: 1px solid var(--copper);
+        background: var(--copper);
+        color: #090807;
+        font-size: 0.76rem;
+        font-weight: 900;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        transition:
+          transform 180ms ease,
+          background 180ms ease,
+          border-color 180ms ease,
+          color 180ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        background: var(--copper-soft);
+        border-color: var(--copper-soft);
+      }
+
+      .button.secondary {
+        background: rgba(5, 5, 5, 0.36);
+        color: var(--ivory);
+        border-color: rgba(232, 222, 208, 0.34);
+      }
+
+      .button.secondary:hover {
+        background: rgba(182, 122, 50, 0.14);
+        border-color: var(--copper);
+      }
+
+      .hero {
+        position: relative;
+        min-height: calc(100svh - 78px);
+        isolation: isolate;
+        display: grid;
+        align-items: end;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero .crop {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+      }
+
+      .hero svg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          linear-gradient(90deg, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.58) 48%, rgba(0, 0, 0, 0.18)),
+          linear-gradient(0deg, rgba(5, 5, 5, 0.98), rgba(5, 5, 5, 0.3) 46%, rgba(5, 5, 5, 0.74));
+      }
+
+      .hero-content {
+        width: min(var(--max), calc(100% - 36px));
+        margin: 0 auto;
+        padding: clamp(96px, 14vh, 154px) 0 clamp(52px, 9vh, 92px);
+      }
+
+      .eyebrow {
+        margin: 0 0 18px;
+        color: var(--copper-soft);
+        font-size: 0.74rem;
+        font-weight: 900;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1,
+      h2,
+      .step,
+      .map-title {
+        font-family:
+          "League Spartan", "Bebas Neue", "Oswald", "Sora", "Exo 2", Impact, sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.015em;
+      }
+
+      h1 {
+        max-width: 780px;
+        margin-bottom: 22px;
+        font-size: clamp(3.1rem, 8vw, 7.25rem);
+        line-height: 0.88;
+        font-weight: 900;
+      }
+
+      .hero-copy {
+        max-width: 640px;
+        margin-bottom: 34px;
+        color: var(--bone);
+        font-size: clamp(1rem, 1.6vw, 1.22rem);
+        line-height: 1.7;
+      }
+
+      .hero-actions,
+      .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      section {
+        padding: clamp(78px, 10vw, 132px) 0;
+      }
+
+      .section-inner {
+        width: min(var(--max), calc(100% - 36px));
+        margin: 0 auto;
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(280px, 0.42fr);
+        gap: clamp(24px, 5vw, 70px);
+        align-items: end;
+        margin-bottom: clamp(30px, 4vw, 52px);
+      }
+
+      h2 {
+        margin-bottom: 0;
+        font-size: clamp(2.2rem, 5.3vw, 5.3rem);
+        line-height: 0.9;
+        font-weight: 900;
+      }
+
+      .section-note {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 0.98rem;
+        line-height: 1.8;
+      }
+
+      .work-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+
+      .work-card,
+      .category-card {
+        position: relative;
+        overflow: hidden;
+        background: var(--charcoal);
+        border: 1px solid rgba(232, 222, 208, 0.1);
+      }
+
+      .work-card {
+        min-height: clamp(330px, 33vw, 470px);
+      }
+
+      .work-card:nth-child(2),
+      .work-card:nth-child(5) {
+        min-height: clamp(410px, 42vw, 590px);
+      }
+
+      .work-card svg,
+      .category-card svg,
+      .texture-band svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      .work-card::after,
+      .category-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(0deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.1) 58%);
+      }
+
+      .work-card svg,
+      .category-card svg {
+        transition:
+          transform 700ms ease,
+          filter 700ms ease;
+      }
+
+      .work-card:hover svg,
+      .category-card:hover svg {
+        transform: scale(1.035);
+        filter: contrast(1.08) saturate(0.95);
+      }
+
+      .work-card span,
+      .category-card span {
+        position: absolute;
+        left: 22px;
+        right: 22px;
+        bottom: 20px;
+        z-index: 1;
+        color: var(--ivory);
+        font-size: clamp(0.78rem, 1.1vw, 0.96rem);
+        font-weight: 900;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .detail {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background:
+          linear-gradient(180deg, rgba(232, 222, 208, 0.018), rgba(5, 5, 5, 0)),
+          #080706;
+      }
+
+      .detail-layout {
+        display: grid;
+        grid-template-columns: minmax(290px, 0.62fr) minmax(0, 1.38fr);
+        gap: clamp(44px, 7vw, 96px);
+        align-items: start;
+      }
+
+      .detail-copy {
+        padding-top: clamp(8px, 1.5vw, 18px);
+      }
+
+      .detail-eyebrow {
+        margin-bottom: clamp(22px, 3vw, 34px);
+      }
+
+      .detail-title-stack {
+        margin-bottom: clamp(28px, 4vw, 46px);
+      }
+
+      .detail-title-stack span {
+        display: block;
+      }
+
+      .detail-copy .section-note {
+        max-width: 430px;
+      }
+
+      .texture-board {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: clamp(12px, 1.5vw, 18px);
+        padding: clamp(12px, 1.4vw, 18px);
+        border: 1px solid rgba(232, 222, 208, 0.11);
+        background:
+          linear-gradient(135deg, rgba(117, 64, 32, 0.12), rgba(23, 27, 27, 0.26)),
+          rgba(8, 7, 6, 0.86);
+      }
+
+      .texture-tile {
+        position: relative;
+        min-height: 158px;
+        overflow: hidden;
+        border: 1px solid rgba(232, 222, 208, 0.12);
+        background: var(--steel);
+      }
+
+      .texture-tile::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(0deg, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.04));
+        pointer-events: none;
+      }
+
+      .texture-tile svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      .texture-wide {
+        grid-column: 1 / -1;
+        min-height: clamp(112px, 11vw, 156px);
+      }
+
+      .texture-mid {
+        grid-column: span 2;
+        min-height: clamp(178px, 18vw, 242px);
+      }
+
+      .texture-large {
+        grid-column: span 3;
+        min-height: clamp(190px, 20vw, 276px);
+      }
+
+      .texture-accent {
+        grid-column: 1 / -1;
+        min-height: clamp(76px, 8vw, 112px);
+      }
+
+      .services {
+        background: #060606;
+      }
+
+      .category-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+
+      .category-card {
+        min-height: clamp(260px, 27vw, 380px);
+      }
+
+      .process-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+
+      .process-card {
+        min-height: 320px;
+        padding: clamp(28px, 4vw, 42px);
+        border-top: 1px solid var(--line);
+        background:
+          linear-gradient(180deg, rgba(232, 222, 208, 0.055), rgba(232, 222, 208, 0.015)),
+          var(--charcoal);
+      }
+
+      .step {
+        display: inline-block;
+        margin-bottom: clamp(62px, 8vw, 100px);
+        color: var(--copper);
+        font-size: clamp(3.7rem, 6vw, 6rem);
+        line-height: 0.82;
+        font-weight: 900;
+      }
+
+      .process-card h3 {
+        margin-bottom: 14px;
+        color: var(--ivory);
+        font-size: 0.98rem;
+        font-weight: 900;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .process-card p {
+        margin-bottom: 0;
+        color: var(--bone);
+        line-height: 1.75;
+      }
+
+      .about {
+        padding-top: 0;
+      }
+
+      .about-block {
+        display: grid;
+        grid-template-columns: 0.86fr 1.14fr;
+        gap: clamp(28px, 6vw, 82px);
+        align-items: center;
+        padding: clamp(42px, 6vw, 76px) 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .about-block p {
+        margin-bottom: 0;
+        color: var(--bone);
+        font-size: clamp(1.08rem, 1.7vw, 1.32rem);
+        line-height: 1.75;
+      }
+
+      .consultation {
+        background:
+          linear-gradient(90deg, rgba(5, 5, 5, 0.95), rgba(5, 5, 5, 0.78)),
+          url("images/closeups.png") center 83% / cover;
+      }
+
+      .consultation-layout {
+        display: grid;
+        grid-template-columns: 0.78fr 1.22fr;
+        gap: clamp(30px, 6vw, 78px);
+        align-items: start;
+      }
+
+      .consultation-copy {
+        position: sticky;
+        top: 112px;
+      }
+
+      .consultation-copy p:last-child {
+        max-width: 430px;
+        color: var(--bone);
+        line-height: 1.8;
+      }
+
+      form {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        padding: clamp(22px, 4vw, 40px);
+        border: 1px solid rgba(232, 222, 208, 0.16);
+        background: rgba(6, 6, 6, 0.76);
+        box-shadow: 0 34px 90px rgba(0, 0, 0, 0.48);
+      }
+
+      label {
+        display: grid;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 900;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      label.wide,
+      .form-actions {
+        grid-column: 1 / -1;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        min-height: 54px;
+        border: 1px solid rgba(232, 222, 208, 0.18);
+        border-radius: 0;
+        background: rgba(2, 2, 2, 0.7);
+        color: var(--ivory);
+        padding: 13px 14px;
+        font: inherit;
+        outline: none;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--copper);
+        box-shadow: 0 0 0 1px rgba(182, 122, 50, 0.35);
+      }
+
+      textarea {
+        min-height: 148px;
+        resize: vertical;
+      }
+
+      input[type="file"] {
+        padding: 13px;
+      }
+
+      .service-area {
+        padding: clamp(68px, 8vw, 98px) 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: #070707;
+      }
+
+      .map-layout {
+        display: grid;
+        grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+        gap: clamp(28px, 5vw, 70px);
+        align-items: center;
+      }
+
+      .map-title {
+        margin-bottom: 18px;
+        color: var(--ivory);
+        font-size: clamp(2rem, 4vw, 4rem);
+        line-height: 0.92;
+        font-weight: 900;
+      }
+
+      .region-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 26px;
+      }
+
+      .region-list span {
+        border: 1px solid rgba(232, 222, 208, 0.14);
+        padding: 9px 12px;
+        color: var(--bone);
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .map-panel {
+        min-height: 360px;
+        border: 1px solid rgba(232, 222, 208, 0.13);
+        background:
+          linear-gradient(135deg, rgba(62, 33, 21, 0.24), rgba(23, 27, 27, 0.24)),
+          #0a0908;
+      }
+
+      .map-panel svg {
+        width: 100%;
+        height: 360px;
+      }
+
+      .map-panel text {
+        fill: var(--bone);
+        font: 800 13px "Sora", system-ui, sans-serif;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+
+      .site-footer {
+        background: #030303;
+      }
+
+      .footer-inner {
+        width: min(var(--max), calc(100% - 36px));
+        margin: 0 auto;
+        padding: 38px 0;
+        display: grid;
+        grid-template-columns: 1fr auto auto auto;
+        gap: 26px;
+        align-items: center;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .footer-logo {
+        width: 180px;
+      }
+
+      .socials {
+        display: flex;
+        gap: 18px;
+        color: var(--copper-soft);
+        font-weight: 900;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+
+      @media (max-width: 920px) {
+        .nav-wrap {
+          flex-wrap: wrap;
+          justify-content: center;
+          padding: 12px 0;
+          gap: 10px 20px;
+        }
+
+        .brand {
+          flex: 0 0 100%;
+          justify-content: center;
+        }
+
+        .hero {
+          min-height: 740px;
+        }
+
+        .section-head,
+        .detail-layout,
+        .about-block,
+        .consultation-layout,
+        .map-layout {
+          display: block;
+        }
+
+        .section-note,
+        .detail-layout h2,
+        .consultation-layout h2,
+        .map-title {
+          margin-bottom: 24px;
+        }
+
+        .consultation-copy {
+          position: static;
+          margin-bottom: 30px;
+        }
+
+        .work-grid,
+        .category-grid,
+        .process-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .footer-inner {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .nav-links {
+          width: 100%;
+          justify-content: center;
+          gap: 16px;
+          font-size: 0.68rem;
+        }
+
+        .hero {
+          min-height: 670px;
+        }
+
+        .hero-actions .button,
+        .form-actions .button {
+          width: 100%;
+        }
+
+        .work-grid,
+        .category-grid,
+        .process-grid,
+        form,
+        .footer-inner {
+          grid-template-columns: 1fr;
+        }
+
+        .work-card,
+        .work-card:nth-child(2),
+        .work-card:nth-child(5),
+        .category-card {
+          min-height: 335px;
+        }
+
+        .texture-board {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .texture-wide,
+        .texture-accent,
+        .texture-large,
+        .texture-mid {
+          grid-column: 1 / -1;
+        }
+
+        .map-panel,
+        .map-panel svg {
+          min-height: 420px;
+          height: 420px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="#top" aria-label="Black Dog Fabrication home">
+          <img src="BlackDogFabrication_Logo.jpg" alt="Black Dog Fabrication" />
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#work">Featured Work</a>
+          <a href="#process">Process</a>
+          <a href="#consultation">Request Consultation</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="crop" aria-hidden="true">
+          <svg viewBox="0 170 256 260" preserveAspectRatio="xMidYMid slice">
+            <image href="images/closeups.png" width="1024" height="1536" />
+          </svg>
+        </div>
+        <div class="hero-content">
+          <p class="eyebrow">Architectural fabrication for statement homes</p>
+          <h1 id="hero-title">Built to Be Remembered.</h1>
+          <p class="hero-copy">
+            Custom architectural fabrication, interior statement pieces, and handcrafted residential builds
+            shaped from walnut, steel, glass, and light.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#consultation">Request Consultation</a>
+            <a class="button secondary" href="#work">View Featured Work</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" aria-labelledby="work-title">
+        <div class="section-inner">
+          <div class="section-head">
+            <h2 id="work-title">Custom Work With Presence.</h2>
+            <p class="section-note">
+              Large-scale pieces with architectural weight, precise material contrast, and a point of view
+              strong enough to define the room.
+            </p>
+          </div>
+          <div class="work-grid">
+            <article class="work-card">
+              <svg viewBox="0 170 317 402" preserveAspectRatio="xMidYMid meet">
+                <image href="images/Full Shots.png" width="1536" height="1024" />
+              </svg>
+              <span>Arched Bar Cabinetry</span>
+            </article>
+            <article class="work-card">
+              <svg viewBox="612 170 324 402" preserveAspectRatio="xMidYMid meet">
+                <image href="images/Full Shots.png" width="1536" height="1024" />
+              </svg>
+              <span>Custom Entry Door</span>
+            </article>
+            <article class="work-card">
+              <svg viewBox="937 170 271 402" preserveAspectRatio="xMidYMid meet">
+                <image href="images/Full Shots.png" width="1536" height="1024" />
+              </svg>
+              <span>Industrial Steel Table</span>
+            </article>
+            <article class="work-card">
+              <svg viewBox="1209 170 327 402" preserveAspectRatio="xMidYMid meet">
+                <image href="images/Full Shots.png" width="1536" height="1024" />
+              </svg>
+              <span>Illuminated Bar</span>
+            </article>
+            <article class="work-card">
+              <svg viewBox="1210 574 326 324" preserveAspectRatio="xMidYMid meet">
+                <image href="images/Full Shots.png" width="1536" height="1024" />
+              </svg>
+              <span>Curved Glass Doors</span>
+            </article>
+            <article class="work-card">
+              <svg viewBox="0 574 317 324" preserveAspectRatio="xMidYMid meet">
+                <image href="images/Full Shots.png" width="1536" height="1024" />
+              </svg>
+              <span>Fireplace Mantle</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail" aria-labelledby="detail-title">
+        <div class="section-inner detail-layout">
+          <div class="detail-copy">
+            <p class="eyebrow detail-eyebrow">Material • Joinery • Finish</p>
+            <h2 id="detail-title" class="detail-title-stack">
+              <span>Craftsmanship</span>
+              <span>In Every</span>
+              <span>Detail</span>
+            </h2>
+            <p class="section-note">
+              Warm wood grain, blackened steel, carved joinery, riveted bases, and controlled light give
+              each build its character.
+            </p>
+          </div>
+          <div class="texture-board" aria-label="Architectural material detail board">
+            <div class="texture-tile texture-wide">
+              <svg viewBox="0 1278 296 76" preserveAspectRatio="xMidYMid slice">
+                <image href="images/closeups.png" width="1024" height="1536" />
+              </svg>
+            </div>
+            <div class="texture-tile texture-mid">
+              <svg viewBox="205 700 205 190" preserveAspectRatio="xMidYMid slice">
+                <image href="images/closeups.png" width="1024" height="1536" />
+              </svg>
+            </div>
+            <div class="texture-tile texture-mid">
+              <svg viewBox="410 700 205 190" preserveAspectRatio="xMidYMid slice">
+                <image href="images/closeups.png" width="1024" height="1536" />
+              </svg>
+            </div>
+            <div class="texture-tile texture-mid">
+              <svg viewBox="0 463 205 205" preserveAspectRatio="xMidYMid slice">
+                <image href="images/closeups.png" width="1024" height="1536" />
+              </svg>
+            </div>
+            <div class="texture-tile texture-large">
+              <svg viewBox="615 700 205 190" preserveAspectRatio="xMidYMid slice">
+                <image href="images/closeups.png" width="1024" height="1536" />
+              </svg>
+            </div>
+            <div class="texture-tile texture-large">
+              <svg viewBox="820 700 204 190" preserveAspectRatio="xMidYMid slice">
+                <image href="images/closeups.png" width="1024" height="1536" />
+              </svg>
+            </div>
+            <div class="texture-tile texture-accent">
+              <svg viewBox="768 1278 256 76" preserveAspectRatio="xMidYMid slice">
+                <image href="images/closeups.png" width="1024" height="1536" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="services" aria-labelledby="services-title">
+        <div class="section-inner">
+          <div class="section-head">
+            <h2 id="services-title">What We Build</h2>
+            <p class="section-note">
+              Custom pieces for residential spaces that call for more than standard cabinetry or off-the-shelf fixtures.
+            </p>
+          </div>
+          <div class="category-grid">
+            <article class="category-card">
+              <svg viewBox="612 170 324 402" preserveAspectRatio="xMidYMid slice">
+                <image href="images/Full Shots.png" width="1536" height="1024" />
+              </svg>
+              <span>Custom Entryways</span>
+            </article>
+            <article class="category-card">
+              <svg viewBox="318 170 293 402" preserveAspectRatio="xMidYMid slice">
+                <image href="images/Full Shots.png" width="1536" height="1024" />
+              </svg>
+              <span>Interior Millwork</span>
+            </article>
+            <article class="category-card">
+              <svg viewBox="0 170 317 402" preserveAspectRatio="xMidYMid slice">
+                <image href="images/Full Shots.png" width="1536" height="1024" />
+              </svg>
+              <span>Bars &amp; Cabinetry</span>
+            </article>
+            <article class="category-card">
+              <svg viewBox="318 574 293 324" preserveAspectRatio="xMidYMid slice">
+                <image href="images/Full Shots.png" width="1536" height="1024" />
+              </svg>
+              <span>Furniture &amp; Tables</span>
+            </article>
+            <article class="category-card">
+              <svg viewBox="937 170 271 402" preserveAspectRatio="xMidYMid slice">
+                <image href="images/Full Shots.png" width="1536" height="1024" />
+              </svg>
+              <span>Architectural Metalwork</span>
+            </article>
+            <article class="category-card">
+              <svg viewBox="937 574 272 324" preserveAspectRatio="xMidYMid slice">
+                <image href="images/Full Shots.png" width="1536" height="1024" />
+              </svg>
+              <span>Specialty Residential Builds</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="process" aria-labelledby="process-title">
+        <div class="section-inner">
+          <div class="section-head">
+            <h2 id="process-title">From Vision to Finished Piece</h2>
+            <p class="section-note">
+              A focused process keeps the work personal, precise, and built around the space it will live in.
+            </p>
+          </div>
+          <div class="process-grid">
+            <article class="process-card">
+              <span class="step">01</span>
+              <h3>Consultation</h3>
+              <p>We learn the space, purpose, style, and project goals.</p>
+            </article>
+            <article class="process-card">
+              <span class="step">02</span>
+              <h3>Design &amp; Fabrication</h3>
+              <p>Each piece is built to fit the project, not pulled from a catalog.</p>
+            </article>
+            <article class="process-card">
+              <span class="step">03</span>
+              <h3>Delivery &amp; Installation</h3>
+              <p>Finished, delivered, and installed with attention to detail.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="about" aria-labelledby="about-title">
+        <div class="section-inner about-block">
+          <h2 id="about-title">Custom. Built. Personal.</h2>
+          <p>
+            Black Dog Fabrication creates architectural features and custom wood-and-metal pieces for
+            residential spaces that deserve presence, durability, and character.
+          </p>
+        </div>
+      </section>
+
+      <section id="consultation" class="consultation" aria-labelledby="consultation-title">
+        <div class="section-inner consultation-layout">
+          <div class="consultation-copy">
+            <p class="eyebrow">Request Consultation</p>
+            <h2 id="consultation-title">Let’s Build Something Exceptional.</h2>
+            <p>
+              Tell us what the space needs to become. Share the materials, mood, timeline, and any
+              inspiration that helps define the direction.
+            </p>
+          </div>
+          <form>
+            <label>
+              Name
+              <input name="name" autocomplete="name" />
+            </label>
+            <label>
+              Phone
+              <input name="phone" autocomplete="tel" />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" autocomplete="email" />
+            </label>
+            <label>
+              Project Type
+              <select name="project-type">
+                <option value="">Select one</option>
+                <option>Custom Entryway</option>
+                <option>Interior Millwork</option>
+                <option>Bar or Cabinetry</option>
+                <option>Furniture or Table</option>
+                <option>Architectural Metalwork</option>
+                <option>Specialty Residential Build</option>
+              </select>
+            </label>
+            <label>
+              Timeline
+              <select name="timeline">
+                <option value="">Select one</option>
+                <option>As soon as possible</option>
+                <option>1-3 months</option>
+                <option>3-6 months</option>
+                <option>Planning ahead</option>
+              </select>
+            </label>
+            <label>
+              Upload Inspiration Photos
+              <input name="inspiration" type="file" multiple accept="image/*" />
+            </label>
+            <label class="wide">
+              Project Description
+              <textarea name="description"></textarea>
+            </label>
+            <div class="form-actions">
+              <button class="button" type="submit">Request Consultation</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="service-area" aria-labelledby="area-title">
+        <div class="section-inner map-layout">
+          <div>
+            <p class="eyebrow">Northern Arizona</p>
+            <h2 id="area-title" class="map-title">Built for the High Desert</h2>
+            <p class="section-note">
+              Custom residential fabrication across Prescott, Verde Valley, Sedona, and the surrounding
+              Northern Arizona region.
+            </p>
+            <div class="region-list" aria-label="Service area cities">
+              <span>Prescott</span>
+              <span>Prescott Valley</span>
+              <span>Sedona</span>
+              <span>Cottonwood</span>
+              <span>Camp Verde</span>
+              <span>Rimrock</span>
+              <span>Flagstaff</span>
+            </div>
+          </div>
+          <div class="map-panel" aria-hidden="true">
+            <svg viewBox="0 0 720 360" preserveAspectRatio="xMidYMid meet">
+              <path
+                d="M73 91 L196 52 L330 64 L474 38 L640 79 L674 176 L610 285 L465 318 L323 294 L192 322 L88 252 Z"
+                fill="rgba(182,122,50,0.08)"
+                stroke="rgba(232,222,208,0.16)"
+                stroke-width="1.4"
+              />
+              <path
+                d="M118 236 C178 204 197 156 252 151 C312 145 337 101 391 100 C458 98 494 147 563 130"
+                fill="none"
+                stroke="rgba(182,122,50,0.42)"
+                stroke-width="2"
+              />
+              <path
+                d="M206 264 C264 236 308 237 350 206 C399 170 430 171 482 192 C530 212 568 204 618 176"
+                fill="none"
+                stroke="rgba(232,222,208,0.16)"
+                stroke-width="1.5"
+              />
+              <g fill="var(--copper-soft)">
+                <circle cx="208" cy="240" r="5" />
+                <circle cx="280" cy="215" r="5" />
+                <circle cx="432" cy="150" r="5" />
+                <circle cx="384" cy="216" r="5" />
+                <circle cx="474" cy="240" r="5" />
+                <circle cx="512" cy="210" r="5" />
+                <circle cx="560" cy="102" r="5" />
+              </g>
+              <g>
+                <text x="222" y="244">Prescott</text>
+                <text x="294" y="219">Prescott Valley</text>
+                <text x="446" y="154">Sedona</text>
+                <text x="398" y="220">Cottonwood</text>
+                <text x="488" y="244">Camp Verde</text>
+                <text x="526" y="214">Rimrock</text>
+                <text x="574" y="106">Flagstaff</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <img class="footer-logo" src="BlackDogFabrication_Logo.jpg" alt="Black Dog Fabrication" />
+        <span>Prescott, Verde Valley, Sedona, and Northern Arizona</span>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="Facebook">Facebook</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
