@@ -1,1119 +1,593 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Black Dog Fabrication | Luxury Architectural Fabrication</title>
+    <title>Black Dog Fabrication | Luxury Architectural Redesign</title>
     <meta
       name="description"
-      content="Black Dog Fabrication builds custom architectural statement pieces for high-end residential spaces across Prescott, Sedona, Verde Valley, and Northern Arizona."
+      content="Refined Modern Southwest Luxury architectural fabrication. Serving Paradise Valley, North Scottsdale, Carefree, Cave Creek, and Sedona with custom pivot doors, heirloom tables, and bespoke credenzas."
     />
-    <style>
-      :root {
-        --black: #050505;
-        --charcoal: #0c0b0a;
-        --steel: #171b1b;
-        --steel-soft: #252929;
-        --walnut: #3e2115;
-        --walnut-light: #754020;
-        --copper: #b67a32;
-        --copper-soft: #d09348;
-        --ivory: #e8ded0;
-        --bone: #c8bbaa;
-        --muted: #918679;
-        --line: rgba(232, 222, 208, 0.14);
-        --max: 1200px;
-        color-scheme: dark;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        background: var(--black);
-        color: var(--ivory);
-        font-family:
-          "Sora", "Exo 2", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-          "Segoe UI", sans-serif;
-        line-height: 1.5;
-      }
-
-      img,
-      svg {
-        display: block;
-        max-width: 100%;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .site-header {
-        position: sticky;
-        top: 0;
-        z-index: 30;
-        border-bottom: 1px solid rgba(232, 222, 208, 0.1);
-        background: rgba(5, 5, 5, 0.88);
-        backdrop-filter: blur(18px);
-      }
-
-      .nav-wrap {
-        width: min(var(--max), calc(100% - 36px));
-        min-height: 78px;
-        margin: 0 auto;
-        display: flex;
-        align-items: center;
-        gap: clamp(18px, 3vw, 44px);
-      }
-
-      .brand {
-        flex: 1 1 auto;
-        display: inline-flex;
-        align-items: center;
-        min-width: 174px;
-      }
-
-      .brand img,
-      .footer-logo {
-        object-fit: contain;
-        filter: invert(1) brightness(1.5) contrast(1.08);
-        mix-blend-mode: screen;
-      }
-
-      .brand img {
-        width: clamp(154px, 21vw, 230px);
-        aspect-ratio: 1170 / 656;
-      }
-
-      .nav-links {
-        display: flex;
-        align-items: center;
-        gap: clamp(18px, 3vw, 38px);
-        color: var(--bone);
-        font-size: 0.78rem;
-        font-weight: 800;
-        letter-spacing: 0.13em;
-        text-transform: uppercase;
-      }
-
-      .nav-links a {
-        position: relative;
-        white-space: nowrap;
-      }
-
-      .nav-links a::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: -8px;
-        height: 1px;
-        background: var(--copper);
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 180ms ease;
-      }
-
-      .nav-links a:hover::after {
-        transform: scaleX(1);
-      }
-
-      .button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 48px;
-        padding: 0 22px;
-        border: 1px solid var(--copper);
-        background: var(--copper);
-        color: #090807;
-        font-size: 0.76rem;
-        font-weight: 900;
-        letter-spacing: 0.11em;
-        text-transform: uppercase;
-        transition:
-          transform 180ms ease,
-          background 180ms ease,
-          border-color 180ms ease,
-          color 180ms ease;
-      }
-
-      .button:hover {
-        transform: translateY(-2px);
-        background: var(--copper-soft);
-        border-color: var(--copper-soft);
-      }
-
-      .button.secondary {
-        background: rgba(5, 5, 5, 0.36);
-        color: var(--ivory);
-        border-color: rgba(232, 222, 208, 0.34);
-      }
-
-      .button.secondary:hover {
-        background: rgba(182, 122, 50, 0.14);
-        border-color: var(--copper);
-      }
-
-      .hero {
-        position: relative;
-        min-height: calc(100svh - 78px);
-        isolation: isolate;
-        display: grid;
-        align-items: end;
-        overflow: hidden;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .hero .crop {
-        position: absolute;
-        inset: 0;
-        z-index: -2;
-      }
-
-      .hero svg {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .hero::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background:
-          linear-gradient(90deg, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.58) 48%, rgba(0, 0, 0, 0.18)),
-          linear-gradient(0deg, rgba(5, 5, 5, 0.98), rgba(5, 5, 5, 0.3) 46%, rgba(5, 5, 5, 0.74));
-      }
-
-      .hero-content {
-        width: min(var(--max), calc(100% - 36px));
-        margin: 0 auto;
-        padding: clamp(96px, 14vh, 154px) 0 clamp(52px, 9vh, 92px);
-      }
-
-      .eyebrow {
-        margin: 0 0 18px;
-        color: var(--copper-soft);
-        font-size: 0.74rem;
-        font-weight: 900;
-        letter-spacing: 0.28em;
-        text-transform: uppercase;
-      }
-
-      h1,
-      h2,
-      h3,
-      p {
-        margin-top: 0;
-      }
-
-      h1,
-      h2,
-      .step,
-      .map-title {
-        font-family:
-          "League Spartan", "Bebas Neue", "Oswald", "Sora", "Exo 2", Impact, sans-serif;
-        text-transform: uppercase;
-        letter-spacing: 0.015em;
-      }
-
-      h1 {
-        max-width: 780px;
-        margin-bottom: 22px;
-        font-size: clamp(3.1rem, 8vw, 7.25rem);
-        line-height: 0.88;
-        font-weight: 900;
-      }
-
-      .hero-copy {
-        max-width: 640px;
-        margin-bottom: 34px;
-        color: var(--bone);
-        font-size: clamp(1rem, 1.6vw, 1.22rem);
-        line-height: 1.7;
-      }
-
-      .hero-actions,
-      .form-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-
-      section {
-        padding: clamp(78px, 10vw, 132px) 0;
-      }
-
-      .section-inner {
-        width: min(var(--max), calc(100% - 36px));
-        margin: 0 auto;
-      }
-
-      .section-head {
-        display: grid;
-        grid-template-columns: minmax(0, 0.9fr) minmax(280px, 0.42fr);
-        gap: clamp(24px, 5vw, 70px);
-        align-items: end;
-        margin-bottom: clamp(30px, 4vw, 52px);
-      }
-
-      h2 {
-        margin-bottom: 0;
-        font-size: clamp(2.2rem, 5.3vw, 5.3rem);
-        line-height: 0.9;
-        font-weight: 900;
-      }
-
-      .section-note {
-        margin-bottom: 0;
-        color: var(--muted);
-        font-size: 0.98rem;
-        line-height: 1.8;
-      }
-
-      .work-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
-      }
-
-      .work-card,
-      .category-card {
-        position: relative;
-        overflow: hidden;
-        background: var(--charcoal);
-        border: 1px solid rgba(232, 222, 208, 0.1);
-      }
-
-      .work-card {
-        min-height: clamp(330px, 33vw, 470px);
-      }
-
-      .work-card:nth-child(2),
-      .work-card:nth-child(5) {
-        min-height: clamp(410px, 42vw, 590px);
-      }
-
-      .work-card svg,
-      .category-card svg,
-      .texture-band svg {
-        width: 100%;
-        height: 100%;
-      }
-
-      .work-card::after,
-      .category-card::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(0deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.1) 58%);
-      }
-
-      .work-card svg,
-      .category-card svg {
-        transition:
-          transform 700ms ease,
-          filter 700ms ease;
-      }
-
-      .work-card:hover svg,
-      .category-card:hover svg {
-        transform: scale(1.035);
-        filter: contrast(1.08) saturate(0.95);
-      }
-
-      .work-card span,
-      .category-card span {
-        position: absolute;
-        left: 22px;
-        right: 22px;
-        bottom: 20px;
-        z-index: 1;
-        color: var(--ivory);
-        font-size: clamp(0.78rem, 1.1vw, 0.96rem);
-        font-weight: 900;
-        letter-spacing: 0.13em;
-        text-transform: uppercase;
-      }
-
-      .detail {
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-        background:
-          linear-gradient(180deg, rgba(232, 222, 208, 0.018), rgba(5, 5, 5, 0)),
-          #080706;
-      }
-
-      .detail-layout {
-        display: grid;
-        grid-template-columns: minmax(290px, 0.62fr) minmax(0, 1.38fr);
-        gap: clamp(44px, 7vw, 96px);
-        align-items: start;
-      }
-
-      .detail-copy {
-        padding-top: clamp(8px, 1.5vw, 18px);
-      }
-
-      .detail-eyebrow {
-        margin-bottom: clamp(22px, 3vw, 34px);
-      }
-
-      .detail-title-stack {
-        margin-bottom: clamp(28px, 4vw, 46px);
-      }
-
-      .detail-title-stack span {
-        display: block;
-      }
-
-      .detail-copy .section-note {
-        max-width: 430px;
-      }
-
-      .texture-board {
-        display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: clamp(12px, 1.5vw, 18px);
-        padding: clamp(12px, 1.4vw, 18px);
-        border: 1px solid rgba(232, 222, 208, 0.11);
-        background:
-          linear-gradient(135deg, rgba(117, 64, 32, 0.12), rgba(23, 27, 27, 0.26)),
-          rgba(8, 7, 6, 0.86);
-      }
-
-      .texture-tile {
-        position: relative;
-        min-height: 158px;
-        overflow: hidden;
-        border: 1px solid rgba(232, 222, 208, 0.12);
-        background: var(--steel);
-      }
-
-      .texture-tile::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(0deg, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.04));
-        pointer-events: none;
-      }
-
-      .texture-tile svg {
-        width: 100%;
-        height: 100%;
-      }
-
-      .texture-wide {
-        grid-column: 1 / -1;
-        min-height: clamp(112px, 11vw, 156px);
-      }
-
-      .texture-mid {
-        grid-column: span 2;
-        min-height: clamp(178px, 18vw, 242px);
-      }
-
-      .texture-large {
-        grid-column: span 3;
-        min-height: clamp(190px, 20vw, 276px);
-      }
-
-      .texture-accent {
-        grid-column: 1 / -1;
-        min-height: clamp(76px, 8vw, 112px);
-      }
-
-      .services {
-        background: #060606;
-      }
-
-      .category-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
-      }
-
-      .category-card {
-        min-height: clamp(260px, 27vw, 380px);
-      }
-
-      .process-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
-      }
-
-      .process-card {
-        min-height: 320px;
-        padding: clamp(28px, 4vw, 42px);
-        border-top: 1px solid var(--line);
-        background:
-          linear-gradient(180deg, rgba(232, 222, 208, 0.055), rgba(232, 222, 208, 0.015)),
-          var(--charcoal);
-      }
-
-      .step {
-        display: inline-block;
-        margin-bottom: clamp(62px, 8vw, 100px);
-        color: var(--copper);
-        font-size: clamp(3.7rem, 6vw, 6rem);
-        line-height: 0.82;
-        font-weight: 900;
-      }
-
-      .process-card h3 {
-        margin-bottom: 14px;
-        color: var(--ivory);
-        font-size: 0.98rem;
-        font-weight: 900;
-        letter-spacing: 0.13em;
-        text-transform: uppercase;
-      }
-
-      .process-card p {
-        margin-bottom: 0;
-        color: var(--bone);
-        line-height: 1.75;
-      }
-
-      .about {
-        padding-top: 0;
-      }
-
-      .about-block {
-        display: grid;
-        grid-template-columns: 0.86fr 1.14fr;
-        gap: clamp(28px, 6vw, 82px);
-        align-items: center;
-        padding: clamp(42px, 6vw, 76px) 0;
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-      }
-
-      .about-block p {
-        margin-bottom: 0;
-        color: var(--bone);
-        font-size: clamp(1.08rem, 1.7vw, 1.32rem);
-        line-height: 1.75;
-      }
-
-      .consultation {
-        background:
-          linear-gradient(90deg, rgba(5, 5, 5, 0.95), rgba(5, 5, 5, 0.78)),
-          url("images/closeups.png") center 83% / cover;
-      }
-
-      .consultation-layout {
-        display: grid;
-        grid-template-columns: 0.78fr 1.22fr;
-        gap: clamp(30px, 6vw, 78px);
-        align-items: start;
-      }
-
-      .consultation-copy {
-        position: sticky;
-        top: 112px;
-      }
-
-      .consultation-copy p:last-child {
-        max-width: 430px;
-        color: var(--bone);
-        line-height: 1.8;
-      }
-
-      form {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-        padding: clamp(22px, 4vw, 40px);
-        border: 1px solid rgba(232, 222, 208, 0.16);
-        background: rgba(6, 6, 6, 0.76);
-        box-shadow: 0 34px 90px rgba(0, 0, 0, 0.48);
-      }
-
-      label {
-        display: grid;
-        gap: 8px;
-        color: var(--muted);
-        font-size: 0.72rem;
-        font-weight: 900;
-        letter-spacing: 0.13em;
-        text-transform: uppercase;
-      }
-
-      label.wide,
-      .form-actions {
-        grid-column: 1 / -1;
-      }
-
-      input,
-      select,
-      textarea {
-        width: 100%;
-        min-height: 54px;
-        border: 1px solid rgba(232, 222, 208, 0.18);
-        border-radius: 0;
-        background: rgba(2, 2, 2, 0.7);
-        color: var(--ivory);
-        padding: 13px 14px;
-        font: inherit;
-        outline: none;
-      }
-
-      input:focus,
-      select:focus,
-      textarea:focus {
-        border-color: var(--copper);
-        box-shadow: 0 0 0 1px rgba(182, 122, 50, 0.35);
-      }
-
-      textarea {
-        min-height: 148px;
-        resize: vertical;
-      }
-
-      input[type="file"] {
-        padding: 13px;
-      }
-
-      .service-area {
-        padding: clamp(68px, 8vw, 98px) 0;
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-        background: #070707;
-      }
-
-      .map-layout {
-        display: grid;
-        grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
-        gap: clamp(28px, 5vw, 70px);
-        align-items: center;
-      }
-
-      .map-title {
-        margin-bottom: 18px;
-        color: var(--ivory);
-        font-size: clamp(2rem, 4vw, 4rem);
-        line-height: 0.92;
-        font-weight: 900;
-      }
-
-      .region-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 26px;
-      }
-
-      .region-list span {
-        border: 1px solid rgba(232, 222, 208, 0.14);
-        padding: 9px 12px;
-        color: var(--bone);
-        font-size: 0.75rem;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .map-panel {
-        min-height: 360px;
-        border: 1px solid rgba(232, 222, 208, 0.13);
-        background:
-          linear-gradient(135deg, rgba(62, 33, 21, 0.24), rgba(23, 27, 27, 0.24)),
-          #0a0908;
-      }
-
-      .map-panel svg {
-        width: 100%;
-        height: 360px;
-      }
-
-      .map-panel text {
-        fill: var(--bone);
-        font: 800 13px "Sora", system-ui, sans-serif;
-        letter-spacing: 0.07em;
-        text-transform: uppercase;
-      }
-
-      .site-footer {
-        background: #030303;
-      }
-
-      .footer-inner {
-        width: min(var(--max), calc(100% - 36px));
-        margin: 0 auto;
-        padding: 38px 0;
-        display: grid;
-        grid-template-columns: 1fr auto auto auto;
-        gap: 26px;
-        align-items: center;
-        color: var(--muted);
-        font-size: 0.86rem;
-      }
-
-      .footer-logo {
-        width: 180px;
-      }
-
-      .socials {
-        display: flex;
-        gap: 18px;
-        color: var(--copper-soft);
-        font-weight: 900;
-        letter-spacing: 0.09em;
-        text-transform: uppercase;
-      }
-
-      @media (max-width: 920px) {
-        .nav-wrap {
-          flex-wrap: wrap;
-          justify-content: center;
-          padding: 12px 0;
-          gap: 10px 20px;
-        }
-
-        .brand {
-          flex: 0 0 100%;
-          justify-content: center;
-        }
-
-        .hero {
-          min-height: 740px;
-        }
-
-        .section-head,
-        .detail-layout,
-        .about-block,
-        .consultation-layout,
-        .map-layout {
-          display: block;
-        }
-
-        .section-note,
-        .detail-layout h2,
-        .consultation-layout h2,
-        .map-title {
-          margin-bottom: 24px;
-        }
-
-        .consultation-copy {
-          position: static;
-          margin-bottom: 30px;
-        }
-
-        .work-grid,
-        .category-grid,
-        .process-grid {
-          grid-template-columns: 1fr 1fr;
-        }
-
-        .footer-inner {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-
-      @media (max-width: 640px) {
-        .nav-links {
-          width: 100%;
-          justify-content: center;
-          gap: 16px;
-          font-size: 0.68rem;
-        }
-
-        .hero {
-          min-height: 670px;
-        }
-
-        .hero-actions .button,
-        .form-actions .button {
-          width: 100%;
-        }
-
-        .work-grid,
-        .category-grid,
-        .process-grid,
-        form,
-        .footer-inner {
-          grid-template-columns: 1fr;
-        }
-
-        .work-card,
-        .work-card:nth-child(2),
-        .work-card:nth-child(5),
-        .category-card {
-          min-height: 335px;
-        }
-
-        .texture-board {
-          grid-template-columns: 1fr 1fr;
-        }
-
-        .texture-wide,
-        .texture-accent,
-        .texture-large,
-        .texture-mid {
-          grid-column: 1 / -1;
-        }
-
-        .map-panel,
-        .map-panel svg {
-          min-height: 420px;
-          height: 420px;
-        }
-      }
-    </style>
+    <!-- Design System Stylesheet -->
+    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+    <!-- Faint CAD Grid Overlay -->
+    <div class="architectural-grid" aria-hidden="true"></div>
+
+    <!-- Main Header -->
     <header class="site-header">
-      <div class="nav-wrap">
-        <a class="brand" href="#top" aria-label="Black Dog Fabrication home">
-          <img src="BlackDogFabrication_Logo.jpg" alt="Black Dog Fabrication" />
+      <div class="header-container">
+        <a class="brand-logo" href="#top" aria-label="Black Dog Fabrication Home">
+          <svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 424">
+            <defs>
+              <style>
+                .cls-1 {
+                  fill: #1f2937;
+                }
+              </style>
+            </defs>
+            <g>
+              <g>
+                <path class="cls-1" d="M310.85,392.95c.05,4.88-2.46,7.95-6,10.71-6.79,3.56-14.04,6.66-21.33,8.98-6.47.88-11.41-1.43-14.14-6.97-5.4-8.88-14.12-13.76-24.56-12.28l-12,2.34c-11.29-1.33-20.2,5.83-22.65,16.66-1.76,7.04-6.71,11.58-14.12,11.89-7.09-.24-14.26-1.21-21.21-2.75-5.23-1.63-8.73-5.07-9.82-10.48l-1.64-11.97c-1.22-5.48-5.16-9.98-10.43-12.03l-19.9-8.17c-6.98-3.4-14.87-1.98-20.34,3.54l-9.43,6.77c-4.33.29-7.69-.23-11.67-1.83l-16.88-12.78c-2.65-3.53-3.78-6.73-3.63-11.19l4.04-10.51c3.7-7.48,2.02-15.76-3.93-21.51l-10.66-14.17c-2.92-4.15-6.83-6.51-11.75-7.88l-12.74,1.03c-6.51,2.36-12.63-1.01-15.99-6.65-3.31-6.72-5.93-13.43-8.34-20.58-.06-4.08.58-7.15,2.52-10.5l8.09-6.47c6.9-3.85,10.05-11.41,8.64-19.24l-2.76-19.62c-.58-8.79-6.86-15.12-15.26-16.84-7.38-1.14-12.07-6.54-12.54-14.09-1.42-8.37.98-16.58,3.71-24.64,1.56-2.95,3.68-4.89,6.66-6.53l12.14-1.52c7.01-.1,12.69-4.93,14.62-11.62,1.92-5.95,4.21-11.46,7.07-16.92,4.35-8.71,2.3-18.37-4.68-24.91-5.73-4.64-6.96-11.48-3.5-18.11,4.1-5.89,8.54-11.63,13.19-17.12,3.79-3.53,7.92-5.03,12.97-3.61l10.36,4.17c6.38,3.32,13.88,1.62,18.66-3.66l14.76-10.98c6.34-3.86,9.12-10.91,8.35-18.24l-1.51-8.85c-.6-4.92,1.18-8.8,4.81-12,4.77-2.95,9.77-5.27,15.07-7.38,4.91-2.1,9.78-3.2,15.1-2.27,4.76,2.67,7.97,6.47,10.92,10.88,4.73,6.47,12.03,9.96,19.85,7.4l16.17-2.19c9.78.32,16.77-6.33,18.8-15.63,1.42-6.42,5.58-11.27,12.31-12,10.57-1.88,21.3.43,30.5,5.88,2.84,3.87,3.56,8.22,3.94,12.94-.17,6.73,2.15,12.83,7.81,16.45l25.62,10.39c5.11,1.83,10.47,1.22,14.74-2.23l11.87-8.23c3.93-1.72,7.57-1.34,11.46.56l16.47,12.35c4.93,4.78,5.9,10.66,3.67,17.17l-6.23,11.42c-2.22,3.55-3.41,7.08-3.8,11.5l-2.28,2.66-3.01-2.02c-2.89-8.45-1.69-16.6,2.54-24.29,2.33-3.75,1.35-8.13-2.53-10.32l-4.9-3.94c-3.25-4.14-8.53-4.29-12.46-.74-8.46,8.92-21.02,11.65-32.22,6.06l-20.95-8.62c-11.08-4.37-17.76-14.32-17.27-26.16,0-4.65-2.8-8.34-7.61-8.52l-9.01-1.29c-3.44-.71-6.45,1.5-7.57,4.85-1.67,4.5-3.74,9.07-6.13,13.35,2.79,2.5,5.49,5.52,7.62,8.64l7.34,15.46c23.17,6.04,45.96,13.41,68.2,22.84,7.14,3.42,14.21,5.8,20.42,10.92-14.15-1.8-26.06-6.93-38.68-11.68-9.65-3.92-18.84-7.8-28.93-10.32l-18.26-5.27c4.49,12.69,8.16,25.2,10.81,38.32,1.36,8.26,1.88,15.69.8,24.25l9.89,8.88c-3.16,7.13-4.64,13.81-3.36,21.84l40.76,20.45c4.92,3.06,7.64,7.32,7.04,13.26-.14,11.53-4.78,22-10.73,31.72-2.35,4.75-5.57,8.39-10.51,10.59-11.49.77-22.62.4-34.1-1.36-8.97-1.2-17.48-1.88-26.52-1.66-9.03.06-17.98-.23-26.54-1.93-2.37-2.62-4.72-4.01-8.06-4.64-.01,4.93,3.42,7.73,7.74,8.62,8.45.98,16.64,1.25,25.27,1.25,14.66-.48,28.44.46,43.36,2.7l-1.78,14.9,11.38,23.37,16.24,24.74c12.74,17.6,19.38,37.83,19.19,59.62l.86,12.92c2.88,7.67,3.69,15.96,2.49,24.63ZM209.91,51.39l2.15-15.81c-4.27,1.89-8.03,3.12-12.4,3.72l-23.3,3.22c-11.5,1.41-22.14-4.28-27.77-14.43l-4.09-4.76c-7.64.98-12.88,3.54-18.97,7.92l-.25,6.34c3.08,8.39,1.47,17.46-3.19,24.37,3.62,2.91,6.34,5.35,9.63,8.57,24.18-13.07,50.76-19.09,78.21-19.14ZM224.56,49.03c4.17,8.51,7.58,16.53,10.42,25.29,3.79,12.01,6.04,24.01,5.92,36.7.23,3.68,1.47,6.69,4.63,8.84.63-5.01.62-9.41.36-14.57-2.91-17.11-7.27-33.58-14.21-49.4-3.41-7.53-7.18-14.22-14.33-19.46-2.24,6.02-2.62,11.49-3.05,17.55-.01,15.01.92,29.67,2.68,44.44,1.08,2.84,1.53,5.68,4.91,6.41-3.44-13.11-4.82-25.49-4.8-38.6-.11-8.42-1.01-16.12,1.55-24.27l5.91,7.07ZM199.67,101.64l4.46-12.96,4.84-31.76c-25.74,1.24-49.87,7.8-72.16,20.15l27.14,32.39c11.64-4.92,22.71-6.72,35.73-7.83ZM233.21,233.65l-27.75,5.31c-8.46,1.6-16.76,2.1-25.22,1.14-16.51-2.56-29.29-14.47-31.79-31.04-.53-7.05-.17-13.83.73-20.85l4.44-27.7c1.62-7.46,4.04-14.38,8.52-20.49,2.11-3.21,2.07-6.88.73-10.5l-15.7-27.71c-7.74-12.3-16.04-23.69-26.23-33.91-2.34-1.68-4.59-2.44-7.13-.99-1.58,10.33-1.24,20.08.14,30.45l6.56,44.77c1.15,7.09,3.17,13.66,6.92,19.55,4.42,6.78,10.6,11.63,18.8,12.51,2.18.75,3.39,2.67,2.87,5-3.22,8.92-5.17,17.99-4.58,27.33.93,10.54,5.33,19.37,13.4,26.12,9.46,8.49,21.82,11.67,34.73,11.73,11.16-.54,21.63-3.18,31.93-7.28l8.62-3.45ZM58.31,131.32c-1.58,4.91-3.08,8.52-5.36,13.2.21,1.36,1.27,3.06,2.27,4.05,1.98.31,3.74.05,4.97-1.03,3.85-7.9,7.47-14.69,11.9-22.09,10.5-15.16,22.7-28.44,37.09-39.82l-1.07-11.31-14.09,10.4c-8.63,5.43-18.69,5.7-27.57.6-3.4-2.07-7.77-2.48-10.61.57l-7.47,10.25c-1.79,2.47-1.13,5.74,1,7.85,7.86,6.95,10.95,16.69,8.94,27.34ZM101.27,304.46l18.94-82.52c3.79-15.41,6.91-29.97,9.94-45.81-7.3-7.39-11.24-15.6-13.23-25.75l-7.23-54.32c-23.66,21.12-39.93,48.35-47.56,78.88-4.12,14.91-5.1,29.12-4.63,44.74,1.98,36.67,16.61,71.38,41.35,98.38,1.53-4.91,2.14-8.62,2.41-13.61ZM250.91,146.98l-2.69,3.56c-5.65-3.95-7.91-10.52-6.02-17.09l10.42.59-.32-3.59-3.64-.62c-3.36.64-5.98,1.22-8.2,3.4-1.17,6.65-.16,12.54,3.53,18.05l8.05,2.32-3.22-2.86,2.43-.84-.34-2.93ZM248.3,140.88l-2.27-1.89-1.91,1.38.83,2.01,3.34-1.5ZM209.02,152.1l7.29,9.17c1.6,2.05,3.45,4.18,6.77,3.82l-13.4-17.29c-5.22-6.55-13.91-7.48-20.73-2.52-5.9,4.58-10.52,10.2-14.91,16.42l.34,2.26,1.94-.91c5.35-7.31,12.55-12.81,21.16-15.9,4.5-.82,8.63,1.17,11.54,4.95ZM196.61,156.71l6.05-3.44c-3.43-.66-6.47-.38-9.42,1.61l3.37,1.83ZM182.42,165.43l11.67,5.15c4.82,2.01,10.04,1.97,14.44-.99,1.86-2.8,2.35-6.11,1.49-9.78-3.52,4.87-8.49,7.02-14.31,5.23l-7.48-2.99c-2.72-1.24-5.74.55-5.8,3.37ZM263.19,221.6c6.44-4.16,12.45-9.06,17.17-15.83-.6-3.98-3.1-6.87-6.5-8.84l-7.94-7.4c-.96-3.25-.77-5.41.96-8.23l15.15-9c-6.8.2-12.51,3.57-16.79,8.14-3.64,3.97-3.15,8.84.66,12.45,3.29,3.9,7.01,6.84,11.81,9.08,1.49,1.77.84,4.6-1.03,6.12l-14.64,12.97c-1.41.6-1.41,1.15.56.75l.61-.19ZM263.48,222.78c-2.49.62-4.55.62-8.5.67,2.55,1.93,5.83,1.8,8.48.39l18.28-6.81c2.33-.56,4.45-.66,7.47-.52,1.22-.05,2.67-.95,3.42-2.14l-2.07-2.77-8.26-6.88c8.62-3.71,15.57-10.31,16.32-19.76l-6.84,12.43-8.46,4.53-1.99,3.5,2.15,2.66,7.55,6.64c-6.6-.71-11.29-.72-16.27,2.87-3.53,1.99-7.28,3.71-10.88,4.83l-.42.36ZM161.51,362.51l-15.64-13.52c-10.02-10.3-17.87-22.17-23.92-35.4l-1.93-1.52-.89,2.36c.39,7.7,1.64,14.98,3.5,22.44,3.38,7.63,6.9,14.59,11.38,21.69l27.5,3.95Z"/>
+                <path class="cls-1" d="M159.45,139.3c-6.79,9.22-8.73,19.54-9.93,30.77-6.88-.34-11.87-4.08-16.3-8.56-4.08-5.11-6.5-11.02-8.31-17.49l-7.87-41.02c-1.2-10.26-1.93-19.97-1.36-30.08l1.39-2.9,3.26.75c5.72,6.69,10.92,13.07,15.94,20.27l23.46,38.38c1.14,3.12.98,6.51-.3,9.88Z"/>
+              </g>
+            </g>
+          </svg>
         </a>
-        <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#work">Featured Work</a>
-          <a href="#process">Process</a>
-          <a href="#consultation">Request Consultation</a>
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-menu">
+            <li><a class="nav-link" href="#work">Portfolio</a></li>
+            <li><a class="nav-link" href="#artisan">The Shop</a></li>
+            <li><a class="nav-link" href="#tax-investment">Capital Investments</a></li>
+          </ul>
         </nav>
+        <div class="header-cta">
+          <a href="#" class="btn btn-primary open-survey-btn">Book Consultation</a>
+        </div>
       </div>
     </header>
 
     <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="crop" aria-hidden="true">
-          <svg viewBox="0 170 256 260" preserveAspectRatio="xMidYMid slice">
-            <image href="images/closeups.png" width="1024" height="1536" />
-          </svg>
-        </div>
-        <div class="hero-content">
-          <p class="eyebrow">Architectural fabrication for statement homes</p>
-          <h1 id="hero-title">Built to Be Remembered.</h1>
-          <p class="hero-copy">
-            Custom architectural fabrication, interior statement pieces, and handcrafted residential builds
-            shaped from walnut, steel, glass, and light.
-          </p>
-          <div class="hero-actions">
-            <a class="button" href="#consultation">Request Consultation</a>
-            <a class="button secondary" href="#work">View Featured Work</a>
-          </div>
-        </div>
-      </section>
-
-      <section id="work" aria-labelledby="work-title">
-        <div class="section-inner">
-          <div class="section-head">
-            <h2 id="work-title">Custom Work With Presence.</h2>
-            <p class="section-note">
-              Large-scale pieces with architectural weight, precise material contrast, and a point of view
-              strong enough to define the room.
+      <!-- 1. HERO SECTION WITH PARALLAX -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-container">
+          <div class="hero-text">
+            <p class="technical-tag">SYS-ID: BDF-2026</p>
+            <h1 id="hero-heading" class="hero-title">
+              Uncompromising Architectural Fabrication.
+            </h1>
+            <p class="lead-text">
+              Engineered precision for the high desert. We build heavy-duty, climate-stabilized statement pieces for custom builds and luxury homes.
             </p>
+            <div class="hero-cta-group">
+              <a href="#work" class="btn btn-accent">View the Portfolio</a>
+              <a href="#" class="btn btn-outline open-survey-btn">Launch Project Builder</a>
+            </div>
           </div>
-          <div class="work-grid">
-            <article class="work-card">
-              <svg viewBox="0 170 317 402" preserveAspectRatio="xMidYMid meet">
-                <image href="images/Full Shots.png" width="1536" height="1024" />
+          
+          <!-- Interactive Parallax Showcase -->
+          <div class="hero-visual" aria-hidden="true">
+            <!-- CAD Grid Background (Fixed/Drifting) -->
+            <div class="parallax-layer parallax-cad-back">
+              <svg width="450" height="450" viewBox="0 0 200 200" style="overflow: visible;">
+                <circle cx="100" cy="100" r="80" stroke="rgba(182, 122, 50, 0.12)" stroke-width="0.5" fill="none" />
+                <circle cx="100" cy="100" r="50" stroke="rgba(182, 122, 50, 0.08)" stroke-width="0.5" fill="none" />
+                <line x1="20" y1="100" x2="180" y2="100" stroke="rgba(182, 122, 50, 0.15)" stroke-width="0.5" stroke-dasharray="2 2" />
+                <line x1="100" y1="20" x2="100" y2="180" stroke="rgba(182, 122, 50, 0.15)" stroke-width="0.5" stroke-dasharray="2 2" />
+                <rect x="50" y="50" width="100" height="100" stroke="rgba(182, 122, 50, 0.08)" stroke-width="0.5" fill="none" />
+                <path d="M 60 50 L 100 20 L 140 50" stroke="rgba(182, 122, 50, 0.1)" stroke-width="0.5" fill="none" />
+                <!-- Exploded joinery line -->
+                <line x1="50" y1="50" x2="20" y2="20" stroke="var(--accent-copper)" stroke-width="0.5" stroke-opacity="0.3" />
+                <text x="10" y="15" font-family="monospace" font-size="5" fill="var(--accent-copper)">TOLERANCE: &plusmn;0.02" </text>
+                <text x="135" y="195" font-family="monospace" font-size="5" fill="var(--accent-copper)">SCALE: 1:12</text>
               </svg>
-              <span>Arched Bar Cabinetry</span>
-            </article>
-            <article class="work-card">
-              <svg viewBox="612 170 324 402" preserveAspectRatio="xMidYMid meet">
-                <image href="images/Full Shots.png" width="1536" height="1024" />
-              </svg>
-              <span>Custom Entry Door</span>
-            </article>
-            <article class="work-card">
-              <svg viewBox="937 170 271 402" preserveAspectRatio="xMidYMid meet">
-                <image href="images/Full Shots.png" width="1536" height="1024" />
-              </svg>
-              <span>Industrial Steel Table</span>
-            </article>
-            <article class="work-card">
-              <svg viewBox="1209 170 327 402" preserveAspectRatio="xMidYMid meet">
-                <image href="images/Full Shots.png" width="1536" height="1024" />
-              </svg>
-              <span>Illuminated Bar</span>
-            </article>
-            <article class="work-card">
-              <svg viewBox="1210 574 326 324" preserveAspectRatio="xMidYMid meet">
-                <image href="images/Full Shots.png" width="1536" height="1024" />
-              </svg>
-              <span>Curved Glass Doors</span>
-            </article>
-            <article class="work-card">
-              <svg viewBox="0 574 317 324" preserveAspectRatio="xMidYMid meet">
-                <image href="images/Full Shots.png" width="1536" height="1024" />
-              </svg>
-              <span>Fireplace Mantle</span>
-            </article>
+            </div>
+            <!-- High-Res Foreground Image -->
+            <div class="parallax-layer parallax-image-front">
+              <img src="images/pivot_door.png" alt="10-foot custom white oak pivot front door in a modern Southwest estate" />
+            </div>
+            <!-- Technical Stats Overlay Overlay -->
+            <div class="parallax-layer parallax-overlay-stats">
+              <div class="stat-item">
+                <span>PROJECT STATUS:</span>
+                <span style="color: var(--accent-copper);">QUALIFIED</span>
+              </div>
+              <div class="stat-item">
+                <span>EST. LOAD RATING:</span>
+                <span>1,200 LBS</span>
+              </div>
+              <div class="stat-item">
+                <span>TOLERANCE RATIO:</span>
+                <span>0.005" CNC</span>
+              </div>
+              <div class="stat-item">
+                <span>LOCATION VALUE:</span>
+                <span>PV / SEDONA</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="detail" aria-labelledby="detail-title">
-        <div class="section-inner detail-layout">
-          <div class="detail-copy">
-            <p class="eyebrow detail-eyebrow">Material • Joinery • Finish</p>
-            <h2 id="detail-title" class="detail-title-stack">
-              <span>Craftsmanship</span>
-              <span>In Every</span>
-              <span>Detail</span>
-            </h2>
-            <p class="section-note">
-              Warm wood grain, blackened steel, carved joinery, riveted bases, and controlled light give
-              each build its character.
+      <!-- 2. PORTFOLIO GRID & CONVERSION FUNNELS -->
+      <section id="work" class="cad-overlay-section" aria-labelledby="portfolio-heading">
+        <!-- Dense 3D mechanical projection background SVG -->
+        <svg class="svg-cad-canvas" viewBox="0 0 1000 600" aria-hidden="true" style="opacity: 0.12;">
+          <!-- Dense grid system -->
+          <g stroke="rgba(31, 41, 55, 0.08)" stroke-width="0.25">
+            <line x1="0" y1="50" x2="1000" y2="50" />
+            <line x1="0" y1="150" x2="1000" y2="150" />
+            <line x1="0" y1="250" x2="1000" y2="250" />
+            <line x1="0" y1="350" x2="1000" y2="350" />
+            <line x1="0" y1="450" x2="1000" y2="450" />
+            <line x1="0" y1="550" x2="1000" y2="550" />
+            <line x1="100" y1="0" x2="100" y2="600" />
+            <line x1="300" y1="0" x2="300" y2="600" />
+            <line x1="500" y1="0" x2="500" y2="600" />
+            <line x1="700" y1="0" x2="700" y2="600" />
+            <line x1="900" y1="0" x2="900" y2="600" />
+          </g>
+
+          <!-- 3D perspective joinery detailing (Corner Joint) -->
+          <g stroke="var(--text-primary)" stroke-width="0.8" fill="none">
+            <!-- First timber block (isometric projection) -->
+            <path class="cad-drawing-path" d="M 120 180 L 220 130 L 260 150 L 160 200 Z" />
+            <path class="cad-drawing-path" d="M 120 180 L 120 220 L 160 240 L 160 200" />
+            <path class="cad-drawing-path" d="M 260 150 L 260 190 L 160 240" />
+            <!-- Meeting joint lines (dashed spline insertion) -->
+            <path class="cad-drawing-path" d="M 170 120 L 270 70 L 310 90 L 210 140 Z" stroke-dasharray="2 2" stroke="var(--accent-copper)" />
+            <path class="cad-drawing-path" d="M 170 120 L 170 160 L 210 180 L 210 140" stroke-dasharray="2 2" stroke="var(--accent-copper)" />
+            <!-- Spline connection vectors -->
+            <line class="cad-drawing-path" x1="160" y1="200" x2="210" y2="140" stroke="var(--accent-brass)" stroke-dasharray="4 2" />
+            <line class="cad-drawing-path" x1="260" y1="150" x2="310" y2="90" stroke="var(--accent-brass)" stroke-dasharray="4 2" />
+          </g>
+
+          <!-- Topographical contour curves (representing desert topography) -->
+          <g stroke="var(--accent-copper)" stroke-opacity="0.2" stroke-width="0.5" fill="none">
+            <path d="M 600 450 Q 680 400, 750 450 T 900 450" />
+            <path d="M 570 470 Q 670 410, 760 470 T 930 470" />
+            <path d="M 540 490 Q 660 420, 770 490 T 960 490" />
+            <path d="M 510 510 Q 650 430, 780 510 T 990 510" />
+          </g>
+
+          <!-- Alignment lines and annotations -->
+          <g stroke="var(--text-primary)" stroke-opacity="0.3" stroke-width="0.5" fill="none">
+            <!-- Long dimension ticks -->
+            <line x1="100" y1="40" x2="900" y2="40" stroke-dasharray="1 3" />
+            <line x1="100" y1="30" x2="100" y2="50" />
+            <line x1="900" y1="30" x2="900" y2="50" />
+            
+            <!-- Structural stress arrows -->
+            <path d="M 210 140 L 210 80" stroke="var(--accent-copper)" />
+            <polygon points="210,80 207,87 213,87" fill="var(--accent-copper)" />
+          </g>
+
+          <!-- Text Annotations -->
+          <g fill="var(--text-primary)" font-family="monospace" font-size="7" opacity="0.6">
+            <text x="500" y="35" text-anchor="middle" fill="var(--accent-copper)">SPAN DIMENSION: 3200mm [10.5']</text>
+            <text x="130" y="255">DETAIL C: SPLINE CONNECTION</text>
+            <text x="130" y="265">TOLERANCE: +/- 0.005 INCH</text>
+            <text x="130" y="275">SCALE: 1:10 (NTS)</text>
+            <text x="220" y="70" fill="var(--accent-copper)">STRESS FORCE: 1.25 kN</text>
+            <text x="750" y="420" fill="var(--accent-brass)">HIGH-DESERT CONTOUR V3.2</text>
+          </g>
+        </svg>
+
+        <div class="container-inner">
+          <div class="section-title-wrap">
+            <p class="technical-tag">COMMISSION PORTFOLIO</p>
+            <h2 id="portfolio-heading">Simplify and Elevate: Aligning Output with Operational Constraints</h2>
+            <p>Our work is categorized into three highly focused product streams engineered for maximum material impact and flawless execution.</p>
+          </div>
+
+          <!-- Return-on-Labor Operational Constraint Banner -->
+          <div class="engineered-constraint-box">
+            <span class="constraint-tag">[ Engineered Constraint ]</span>
+            <span class="constraint-formula">1 Master Engineer (28+ years experience) + 2 Helpers = Zero Outsourcing</span>
+            <span class="constraint-metric">[ Return-on-Labor ]</span>
+          </div>
+
+          <div class="portfolio-grid">
+            <!-- Pivot Doors Funnel Link -->
+            <a href="pivot-doors.html" class="portfolio-card" aria-label="Explore Custom Pivot Front Doors">
+              <img src="images/pivot_door.png" alt="Custom Pivot Front Door" />
+              <div class="portfolio-info">
+                <span class="technical-tag">CAT-01 / ENTRYWAYS</span>
+                <h3 class="portfolio-title">Custom Pivot Front Doors</h3>
+                <p class="portfolio-desc" style="font-size: 0.8rem; color: var(--text-secondary); margin: 0.5rem 0 1rem; font-family: var(--font-body); line-height: 1.5;">
+                  <strong>Engineering:</strong> Heavy-duty internal steel frames, high-performance pivot hinges.<br/>
+                  <strong>Value Driver:</strong> Clean geometric lines, climate/UV weatherproofing.
+                </p>
+                <span class="portfolio-link-text">Launch Landing Funnel &rarr;</span>
+              </div>
+            </a>
+
+            <!-- Dining Tables Funnel Link -->
+            <a href="dining-tables.html" class="portfolio-card" aria-label="Explore Modern Heirloom Dining Tables">
+              <img src="images/dining_table.png" alt="Modern Heirloom Dining Table" />
+              <div class="portfolio-info">
+                <span class="technical-tag">CAT-02 / FURNISHING</span>
+                <h3 class="portfolio-title">Modern Heirloom Dining Tables</h3>
+                <p class="portfolio-desc" style="font-size: 0.8rem; color: var(--text-secondary); margin: 0.5rem 0 1rem; font-family: var(--font-body); line-height: 1.5;">
+                  <strong>Engineering:</strong> Premium book-matched slabs mounted on geometric steel/wood bases.<br/>
+                  <strong>Value Driver:</strong> Flawless surface prep, durable high-desert finishes.
+                </p>
+                <span class="portfolio-link-text">Launch Landing Funnel &rarr;</span>
+              </div>
+            </a>
+
+            <!-- Geometric Credenzas Funnel Link -->
+            <a href="geometric-credenzas.html" class="portfolio-card" aria-label="Explore Geometric Half-Round Credenzas">
+              <img src="images/credenza.png" alt="Geometric Half-Round Credenza" />
+              <div class="portfolio-info">
+                <span class="technical-tag">CAT-03 / STORAGE</span>
+                <h3 class="portfolio-title">Geometric Half-Round Credenzas</h3>
+                <p class="portfolio-desc" style="font-size: 0.8rem; color: var(--text-secondary); margin: 0.5rem 0 1rem; font-family: var(--font-body); line-height: 1.5;">
+                  <strong>Engineering:</strong> Side-opening curved joinery, concealed hinges.<br/>
+                  <strong>Value Driver:</strong> Distinctive profile requiring no manual carving.
+                </p>
+                <span class="portfolio-link-text">Launch Landing Funnel &rarr;</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. STRATEGIC CAPITAL INVESTMENTS -->
+      <section id="tax-investment" class="cad-overlay-section" aria-labelledby="tax-heading">
+        <svg class="svg-cad-canvas" viewBox="0 0 1000 600" aria-hidden="true" style="opacity: 0.15;">
+          <!-- Dense grid lines -->
+          <g stroke="rgba(255,255,255,0.03)" stroke-width="0.25">
+            <line x1="0" y1="100" x2="1000" y2="100" />
+            <line x1="0" y1="300" x2="1000" y2="300" />
+            <line x1="0" y1="500" x2="1000" y2="500" />
+          </g>
+
+          <!-- Concentric Topographical Contour Lines (representing high-desert elevations, from image 3) -->
+          <g stroke="var(--accent-brass)" stroke-opacity="0.15" stroke-width="0.5" fill="none">
+            <!-- Concentric rings -->
+            <path d="M 650 150 C 720 120, 800 170, 830 250 C 860 330, 810 410, 730 430 C 650 450, 580 390, 550 310 C 520 230, 570 180, 650 150 Z" />
+            <path d="M 630 180 C 690 150, 770 190, 790 260 C 810 320, 770 380, 710 400 C 650 420, 600 370, 580 310 C 560 250, 590 210, 630 180 Z" />
+            <path d="M 610 210 C 660 180, 730 220, 750 270 C 770 310, 740 360, 690 370 C 640 380, 610 340, 590 290 C 570 240, 580 230, 610 210 Z" />
+            
+            <!-- Slope indicators -->
+            <line x1="750" y1="270" x2="800" y2="290" stroke="var(--accent-copper)" stroke-dasharray="1 1" />
+            <circle cx="800" cy="290" r="1.5" fill="var(--accent-copper)" />
+          </g>
+
+          <!-- 3D parcel projection drawing (from direct mail layout in image 5) -->
+          <g stroke="rgba(255,255,255,0.1)" stroke-width="0.75" fill="none">
+            <!-- Isometric base of a building/structure -->
+            <path class="cad-drawing-path" d="M 150 150 L 300 80 L 450 150 L 300 220 Z" />
+            <path class="cad-drawing-path" d="M 150 150 L 150 250 L 300 320 L 300 220" />
+            <path class="cad-drawing-path" d="M 450 150 L 450 250 L 300 320" />
+            
+            <!-- Dimension annotations for the structure -->
+            <line x1="140" y1="160" x2="140" y2="260" stroke="var(--accent-copper)" stroke-width="0.5" />
+            <line x1="135" y1="160" x2="145" y2="160" stroke="var(--accent-copper)" stroke-width="0.5" />
+            <line x1="135" y1="260" x2="145" y2="260" stroke="var(--accent-copper)" stroke-width="0.5" />
+            <text x="125" y="215" fill="var(--accent-copper)" font-size="5" font-family="monospace" text-anchor="end">H: 3050mm</text>
+          </g>
+          <text x="300" y="60" fill="var(--accent-brass)" font-family="monospace" font-size="6.5" text-anchor="middle" opacity="0.5">3D ARCHITECTURAL FACADE PROJECT (BDF-CAT-04)</text>
+        </svg>
+
+        <div class="container-inner tax-investment-layout">
+          <div class="tax-info-copy">
+            <p class="technical-tag">FINANCIAL STRATEGY</p>
+            <h2 id="tax-heading">Strategic Capital Investments for Luxury Properties.</h2>
+            <p class="lead-text">
+              High-ticket architectural installations are more than just visual upgrades.
             </p>
-          </div>
-          <div class="texture-board" aria-label="Architectural material detail board">
-            <div class="texture-tile texture-wide">
-              <svg viewBox="0 1278 296 76" preserveAspectRatio="xMidYMid slice">
-                <image href="images/closeups.png" width="1024" height="1536" />
-              </svg>
-            </div>
-            <div class="texture-tile texture-mid">
-              <svg viewBox="205 700 205 190" preserveAspectRatio="xMidYMid slice">
-                <image href="images/closeups.png" width="1024" height="1536" />
-              </svg>
-            </div>
-            <div class="texture-tile texture-mid">
-              <svg viewBox="410 700 205 190" preserveAspectRatio="xMidYMid slice">
-                <image href="images/closeups.png" width="1024" height="1536" />
-              </svg>
-            </div>
-            <div class="texture-tile texture-mid">
-              <svg viewBox="0 463 205 205" preserveAspectRatio="xMidYMid slice">
-                <image href="images/closeups.png" width="1024" height="1536" />
-              </svg>
-            </div>
-            <div class="texture-tile texture-large">
-              <svg viewBox="615 700 205 190" preserveAspectRatio="xMidYMid slice">
-                <image href="images/closeups.png" width="1024" height="1536" />
-              </svg>
-            </div>
-            <div class="texture-tile texture-large">
-              <svg viewBox="820 700 204 190" preserveAspectRatio="xMidYMid slice">
-                <image href="images/closeups.png" width="1024" height="1536" />
-              </svg>
-            </div>
-            <div class="texture-tile texture-accent">
-              <svg viewBox="768 1278 256 76" preserveAspectRatio="xMidYMid slice">
-                <image href="images/closeups.png" width="1024" height="1536" />
-              </svg>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="services" aria-labelledby="services-title">
-        <div class="section-inner">
-          <div class="section-head">
-            <h2 id="services-title">What We Build</h2>
-            <p class="section-note">
-              Custom pieces for residential spaces that call for more than standard cabinetry or off-the-shelf fixtures.
-            </p>
-          </div>
-          <div class="category-grid">
-            <article class="category-card">
-              <svg viewBox="612 170 324 402" preserveAspectRatio="xMidYMid slice">
-                <image href="images/Full Shots.png" width="1536" height="1024" />
-              </svg>
-              <span>Custom Entryways</span>
-            </article>
-            <article class="category-card">
-              <svg viewBox="318 170 293 402" preserveAspectRatio="xMidYMid slice">
-                <image href="images/Full Shots.png" width="1536" height="1024" />
-              </svg>
-              <span>Interior Millwork</span>
-            </article>
-            <article class="category-card">
-              <svg viewBox="0 170 317 402" preserveAspectRatio="xMidYMid slice">
-                <image href="images/Full Shots.png" width="1536" height="1024" />
-              </svg>
-              <span>Bars &amp; Cabinetry</span>
-            </article>
-            <article class="category-card">
-              <svg viewBox="318 574 293 324" preserveAspectRatio="xMidYMid slice">
-                <image href="images/Full Shots.png" width="1536" height="1024" />
-              </svg>
-              <span>Furniture &amp; Tables</span>
-            </article>
-            <article class="category-card">
-              <svg viewBox="937 170 271 402" preserveAspectRatio="xMidYMid slice">
-                <image href="images/Full Shots.png" width="1536" height="1024" />
-              </svg>
-              <span>Architectural Metalwork</span>
-            </article>
-            <article class="category-card">
-              <svg viewBox="937 574 272 324" preserveAspectRatio="xMidYMid slice">
-                <image href="images/Full Shots.png" width="1536" height="1024" />
-              </svg>
-              <span>Specialty Residential Builds</span>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="process" aria-labelledby="process-title">
-        <div class="section-inner">
-          <div class="section-head">
-            <h2 id="process-title">From Vision to Finished Piece</h2>
-            <p class="section-note">
-              A focused process keeps the work personal, precise, and built around the space it will live in.
-            </p>
-          </div>
-          <div class="process-grid">
-            <article class="process-card">
-              <span class="step">01</span>
-              <h3>Consultation</h3>
-              <p>We learn the space, purpose, style, and project goals.</p>
-            </article>
-            <article class="process-card">
-              <span class="step">02</span>
-              <h3>Design &amp; Fabrication</h3>
-              <p>Each piece is built to fit the project, not pulled from a catalog.</p>
-            </article>
-            <article class="process-card">
-              <span class="step">03</span>
-              <h3>Delivery &amp; Installation</h3>
-              <p>Finished, delivered, and installed with attention to detail.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="about" aria-labelledby="about-title">
-        <div class="section-inner about-block">
-          <h2 id="about-title">Custom. Built. Personal.</h2>
-          <p>
-            Black Dog Fabrication creates architectural features and custom wood-and-metal pieces for
-            residential spaces that deserve presence, durability, and character.
-          </p>
-        </div>
-      </section>
-
-      <section id="consultation" class="consultation" aria-labelledby="consultation-title">
-        <div class="section-inner consultation-layout">
-          <div class="consultation-copy">
-            <p class="eyebrow">Request Consultation</p>
-            <h2 id="consultation-title">Let’s Build Something Exceptional.</h2>
             <p>
-              Tell us what the space needs to become. Share the materials, mood, timeline, and any
-              inspiration that helps define the direction.
+              Commissioning highly engineered custom builds can often act as a strategic tax-mitigation asset for your short-term rental property.
             </p>
-          </div>
-          <form>
-            <label>
-              Name
-              <input name="name" autocomplete="name" />
-            </label>
-            <label>
-              Phone
-              <input name="phone" autocomplete="tel" />
-            </label>
-            <label>
-              Email
-              <input name="email" type="email" autocomplete="email" />
-            </label>
-            <label>
-              Project Type
-              <select name="project-type">
-                <option value="">Select one</option>
-                <option>Custom Entryway</option>
-                <option>Interior Millwork</option>
-                <option>Bar or Cabinetry</option>
-                <option>Furniture or Table</option>
-                <option>Architectural Metalwork</option>
-                <option>Specialty Residential Build</option>
-              </select>
-            </label>
-            <label>
-              Timeline
-              <select name="timeline">
-                <option value="">Select one</option>
-                <option>As soon as possible</option>
-                <option>1-3 months</option>
-                <option>3-6 months</option>
-                <option>Planning ahead</option>
-              </select>
-            </label>
-            <label>
-              Upload Inspiration Photos
-              <input name="inspiration" type="file" multiple accept="image/*" />
-            </label>
-            <label class="wide">
-              Project Description
-              <textarea name="description"></textarea>
-            </label>
-            <div class="form-actions">
-              <button class="button" type="submit">Request Consultation</button>
+            <p class="cta-explanation" style="font-family: var(--font-technical); font-size: 0.85rem; color: var(--accent-brass); margin-top: 2.5rem; letter-spacing: 0.5px; line-height: 1.5; border-left: 2px solid var(--accent-brass); padding-left: 1.25rem;">
+              Inquire during your consultation to learn how our fabrications can qualify as fully deductible capital improvements.
+            </p>
+            <div style="margin-top: 2rem;">
+              <a href="#" class="btn btn-accent open-survey-btn">Book Consultation</a>
             </div>
-          </form>
+          </div>
+
+          <!-- Technical Schematic Visual instead of Calculator Card -->
+          <div class="calculator-card" style="background: var(--bg-darker); border: 1px solid var(--accent-brass); display: flex; align-items: center; justify-content: center; height: 380px;">
+            <svg viewBox="0 0 200 200" style="width: 80%; height: 80%;">
+              <g stroke="rgba(255,255,255,0.15)" stroke-width="0.5" fill="none">
+                <rect x="20" y="20" width="160" height="160" />
+                <circle cx="100" cy="100" r="60" stroke-opacity="0.2" />
+                <circle cx="100" cy="100" r="30" stroke-opacity="0.1" />
+                <line x1="20" y1="20" x2="180" y2="180" stroke-dasharray="2 2" stroke="var(--accent-brass)" stroke-opacity="0.3" />
+                <line x1="180" y1="20" x2="20" y2="180" stroke-dasharray="2 2" stroke="var(--accent-brass)" stroke-opacity="0.3" />
+                <line x1="10" y1="100" x2="190" y2="100" stroke-opacity="0.2" />
+                <line x1="100" y1="10" x2="100" y2="190" stroke-opacity="0.2" />
+                <rect x="40" y="40" width="40" height="40" stroke="var(--accent-brass)" stroke-opacity="0.4" />
+                <rect x="120" y="40" width="40" height="40" stroke="var(--accent-brass)" stroke-opacity="0.4" />
+                <rect x="40" y="120" width="40" height="40" stroke="var(--accent-brass)" stroke-opacity="0.4" />
+                <rect x="120" y="120" width="40" height="40" stroke="var(--accent-brass)" stroke-opacity="0.4" />
+              </g>
+              <text x="100" y="104" font-family="monospace" font-size="5" fill="var(--accent-brass)" text-anchor="middle" opacity="0.6">ESTATE SPECIFICATION: CAPITAL IMPROVEMENT</text>
+              <text x="100" y="112" font-family="monospace" font-size="4" fill="white" text-anchor="middle" opacity="0.4">SCALE: NTS</text>
+            </svg>
+          </div>
         </div>
       </section>
 
-      <section class="service-area" aria-labelledby="area-title">
-        <div class="section-inner map-layout">
+      <!-- 4. TEAM PROFILE: USA & DESERT ENGINEERING -->
+      <section id="artisan" class="faceless-artisan" aria-labelledby="artisan-heading" style="position: relative; overflow: hidden;">
+        <!-- High-Detail background SVG for Artisan Section -->
+        <svg class="svg-cad-canvas" viewBox="0 0 1000 600" aria-hidden="true" style="opacity: 0.08;">
+          <!-- Dense grid lines -->
+          <g stroke="rgba(255,255,255,0.03)" stroke-width="0.25">
+            <line x1="0" y1="100" x2="1000" y2="100" />
+            <line x1="0" y1="300" x2="1000" y2="300" />
+            <line x1="0" y1="500" x2="1000" y2="500" />
+          </g>
+          <!-- 2D Floor Plan layout with camera perspective -->
+          <g stroke="rgba(255,255,255,0.12)" stroke-width="0.75" fill="none">
+            <!-- Walls -->
+            <path class="cad-drawing-path" d="M 550 80 L 900 80 L 900 380 L 730 380 L 730 250 L 550 250 Z" />
+            <path class="cad-drawing-path" d="M 570 100 L 880 100 L 880 360 L 750 360 L 750 230 L 570 230 Z" stroke-dasharray="2 2" />
+            <!-- Interior spaces -->
+            <line class="cad-drawing-path" x1="700" y1="100" x2="700" y2="230" />
+            <line class="cad-drawing-path" x1="800" y1="100" x2="800" y2="230" />
+            <!-- Camera icon indicating client line of sight -->
+            <rect x="790" y="270" width="30" height="20" rx="2" />
+            <circle cx="805" cy="280" r="5" />
+            <path d="M 790 280 L 760 260 M 790 280 L 760 300" stroke="var(--accent-brass)" stroke-dasharray="1 1" />
+            <circle cx="760" cy="260" r="2" fill="var(--accent-brass)" />
+            <circle cx="760" cy="300" r="2" fill="var(--accent-brass)" />
+          </g>
+
+          <!-- Concentric Topographical Contour Lines (representing AZ high desert contours) -->
+          <g stroke="var(--accent-copper)" stroke-opacity="0.15" stroke-width="0.5" fill="none">
+            <path d="M 50 150 C 150 100, 250 200, 350 120 C 450 40, 520 150, 600 90" />
+            <path d="M 50 180 C 160 130, 260 230, 370 150 C 480 70, 540 180, 630 120" />
+            <path d="M 50 210 C 170 160, 270 260, 390 180 C 510 100, 560 210, 660 150" />
+          </g>
+
+          <!-- System Flowchart icons & links -->
+          <g stroke="rgba(255,255,255,0.1)" stroke-width="0.5" fill="none">
+            <!-- Flow nodes -->
+            <rect x="100" y="80" width="40" height="30" rx="3" />
+            <rect x="220" y="80" width="40" height="30" rx="3" />
+            <rect x="340" y="80" width="40" height="30" rx="3" />
+            <!-- Connection lines -->
+            <line x1="140" y1="95" x2="220" y2="95" stroke="var(--accent-copper)" />
+            <line x1="260" y1="95" x2="340" y2="95" stroke="var(--accent-copper)" />
+          </g>
+
+          <g fill="var(--accent-brass)" font-family="monospace" font-size="6.5" opacity="0.5">
+            <text x="805" y="305" text-anchor="middle">CLIENT CAMERA VIEWPOINT</text>
+            <text x="725" y="70" text-anchor="middle">PROPOSED ESTATE FLOOR PLAN (BDF-2026)</text>
+            <text x="220" y="70" text-anchor="middle">SHOP FABRICATION PIPELINE</text>
+            <text x="110" y="98" font-size="5" fill="white">01.RAW</text>
+            <text x="230" y="98" font-size="5" fill="white">02.CAD</text>
+            <text x="350" y="98" font-size="5" fill="white">03.CUT</text>
+          </g>
+        </svg>
+
+        <div class="container-inner artisan-layout">
           <div>
-            <p class="eyebrow">Northern Arizona</p>
-            <h2 id="area-title" class="map-title">Built for the High Desert</h2>
-            <p class="section-note">
-              Custom residential fabrication across Prescott, Verde Valley, Sedona, and the surrounding
-              Northern Arizona region.
+            <p class="technical-tag" style="color: var(--accent-brass);">ENGINEERING COLLECTIVE</p>
+            <h2 id="artisan-heading">Made in the USA. Engineered for the Desert.</h2>
+            <p class="lead-text">
+              Led by Joe Widman, a master craftsman with over 28 years of experience, our shop floor is driven by a singular focus: structural integrity.
             </p>
-            <div class="region-list" aria-label="Service area cities">
-              <span>Prescott</span>
-              <span>Prescott Valley</span>
-              <span>Sedona</span>
-              <span>Cottonwood</span>
-              <span>Camp Verde</span>
-              <span>Rimrock</span>
-              <span>Flagstaff</span>
+            <p>
+              We don't just build furniture; we engineer solutions designed to withstand the extreme climate shifts of the high desert. No outsourcing. Just down-to-earth, uncompromising American engineering.
+            </p>
+            
+            <div class="artisan-details-grid">
+              <div class="artisan-stat">
+                <h4>28+</h4>
+                <p>Years of structural engineering &amp; fabrication</p>
+              </div>
+              <div class="artisan-stat">
+                <h4>0%</h4>
+                <p>Outsourced labor or subcontracted services</p>
+              </div>
+              <div class="artisan-stat">
+                <h4>&plusmn;0.005"</h4>
+                <p>Physical tolerances across timber and steel joints</p>
+              </div>
+              <div class="artisan-stat">
+                <h4>100%</h4>
+                <p>In-house quality assurance pipeline</p>
+              </div>
             </div>
           </div>
-          <div class="map-panel" aria-hidden="true">
-            <svg viewBox="0 0 720 360" preserveAspectRatio="xMidYMid meet">
-              <path
-                d="M73 91 L196 52 L330 64 L474 38 L640 79 L674 176 L610 285 L465 318 L323 294 L192 322 L88 252 Z"
-                fill="rgba(182,122,50,0.08)"
-                stroke="rgba(232,222,208,0.16)"
-                stroke-width="1.4"
-              />
-              <path
-                d="M118 236 C178 204 197 156 252 151 C312 145 337 101 391 100 C458 98 494 147 563 130"
-                fill="none"
-                stroke="rgba(182,122,50,0.42)"
-                stroke-width="2"
-              />
-              <path
-                d="M206 264 C264 236 308 237 350 206 C399 170 430 171 482 192 C530 212 568 204 618 176"
-                fill="none"
-                stroke="rgba(232,222,208,0.16)"
-                stroke-width="1.5"
-              />
-              <g fill="var(--copper-soft)">
-                <circle cx="208" cy="240" r="5" />
-                <circle cx="280" cy="215" r="5" />
-                <circle cx="432" cy="150" r="5" />
-                <circle cx="384" cy="216" r="5" />
-                <circle cx="474" cy="240" r="5" />
-                <circle cx="512" cy="210" r="5" />
-                <circle cx="560" cy="102" r="5" />
-              </g>
-              <g>
-                <text x="222" y="244">Prescott</text>
-                <text x="294" y="219">Prescott Valley</text>
-                <text x="446" y="154">Sedona</text>
-                <text x="398" y="220">Cottonwood</text>
-                <text x="488" y="244">Camp Verde</text>
-                <text x="526" y="214">Rimrock</text>
-                <text x="574" y="106">Flagstaff</text>
+
+          <!-- Shop Photo visual container -->
+          <div class="artisan-schematic">
+            <img src="images/Full Shots.png" alt="Joe Widman working in the Verde Valley shop with his black dog sitting on the floor" style="width: 100%; height: 100%; object-fit: cover;" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. B2B TRADE PARTNER STABILIZATION -->
+      <section id="trade-partners" class="cad-overlay-section" aria-labelledby="trade-heading">
+        <!-- Large Structural Truss (from image 4) -->
+        <svg class="svg-cad-canvas" viewBox="0 0 1000 600" aria-hidden="true" style="opacity: 0.12;">
+          <!-- Dense grid lines -->
+          <g stroke="rgba(31, 41, 55, 0.05)" stroke-width="0.25">
+            <line x1="0" y1="100" x2="1000" y2="100" />
+            <line x1="0" y1="200" x2="1000" y2="200" />
+            <line x1="0" y1="300" x2="1000" y2="300" />
+            <line x1="0" y1="400" x2="1000" y2="400" />
+            <line x1="0" y1="500" x2="1000" y2="500" />
+          </g>
+
+          <!-- Large Structural Truss -->
+          <g stroke="var(--text-primary)" stroke-width="0.75" fill="none">
+            <!-- Main Triangle Outer Frame -->
+            <polygon class="cad-drawing-path" points="100,500 500,100 900,500" />
+            <!-- Bottom Chord double-line -->
+            <line class="cad-drawing-path" x1="100" y1="510" x2="900" y2="510" />
+            <!-- Vertical struts -->
+            <line class="cad-drawing-path" x1="500" y1="100" x2="500" y2="500" />
+            <line class="cad-drawing-path" x1="300" y1="300" x2="300" y2="500" />
+            <line class="cad-drawing-path" x1="700" y1="300" x2="700" y2="500" />
+            <!-- Diagonal bracing webs -->
+            <line class="cad-drawing-path" x1="300" y1="300" x2="500" y2="500" />
+            <line class="cad-drawing-path" x1="700" y1="300" x2="500" y2="500" />
+            <line class="cad-drawing-path" x1="100" y1="500" x2="300" y2="300" />
+            <line class="cad-drawing-path" x1="900" y1="500" x2="700" y2="300" />
+            
+            <!-- Connection Node Plate Circles -->
+            <circle cx="500" cy="100" r="8" stroke="var(--accent-copper)" />
+            <circle cx="300" cy="300" r="6" stroke="var(--accent-copper)" />
+            <circle cx="700" cy="300" r="6" stroke="var(--accent-copper)" />
+            <circle cx="100" cy="500" r="8" stroke="var(--accent-copper)" />
+            <circle cx="900" cy="500" r="8" stroke="var(--accent-copper)" />
+          </g>
+
+          <!-- Hexagon Overlay (Nested in truss center) -->
+          <g stroke="var(--accent-copper)" stroke-width="1.2" fill="var(--bg-primary)" fill-opacity="0.9">
+            <polygon points="500,220 620,290 620,410 500,480 380,410 380,290" />
+          </g>
+
+          <!-- Hexagon content labels -->
+          <g font-family="monospace" text-anchor="middle" opacity="0.8">
+            <text x="500" y="270" font-size="7" fill="var(--text-primary)" font-weight="bold">THE TECHNICAL PARTNER</text>
+            <text x="500" y="285" font-size="5.5" fill="var(--accent-brass)">(ARCHITECTS / BUILDERS / DESIGNERS)</text>
+            
+            <line x1="420" y1="310" x2="580" y2="310" stroke="var(--border-light)" stroke-width="0.5" />
+            
+            <text x="500" y="340" font-size="7" fill="var(--accent-copper)" font-weight="bold">ENGINEERING STABILITY</text>
+            <text x="500" y="355" font-size="5.5" fill="var(--text-secondary)">CLIMATE SURVIVAL PIPELINE</text>
+            
+            <text x="500" y="390" font-size="5" fill="var(--accent-brass)">SPECIALIZED DESERT FINISH COATINGS</text>
+            <text x="500" y="405" font-size="5" fill="var(--accent-brass)">STEEL FRAME CO-ALIGNMENT MATRIX</text>
+            <text x="500" y="430" font-size="4.5" fill="var(--text-light)">STRUCTURAL ACCURACY: +/-0.005"</text>
+          </g>
+
+          <!-- Dimension markings -->
+          <g stroke="var(--accent-brass)" stroke-opacity="0.4" stroke-width="0.5" fill="none">
+            <line x1="100" y1="535" x2="900" y2="535" />
+            <line x1="100" y1="525" x2="100" y2="545" />
+            <line x1="900" y1="525" x2="900" y2="545" />
+          </g>
+          <text x="500" y="550" fill="var(--accent-brass)" font-family="monospace" font-size="6.5" text-anchor="middle" opacity="0.6">OVERALL SPAN: 8000mm [26.25']</text>
+        </svg>
+
+        <div class="container-inner trade-partners-layout">
+          <div class="trade-cards-grid">
+            <div class="trade-card">
+              <div class="trade-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M3 3h18v18H3z" />
+                  <path d="M9 3v18M15 3v18M3 9h18M3 15h18" />
+                </svg>
+              </div>
+              <h3>Engineering Stability</h3>
+              <p>Specialized low-humidity, high-altitude desert coatings protect wood items from thermal warping and extreme high-UV exposure.</p>
+            </div>
+
+            <div class="trade-card">
+              <div class="trade-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+              </div>
+              <h3>Structural Integration</h3>
+              <p>Heavy wood installations are engineered with custom internal steel structural sub-frames and concealed load-bearing hinge brackets.</p>
+            </div>
+
+            <div class="trade-card">
+              <div class="trade-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 6v6l4 2" />
+                </svg>
+              </div>
+              <h3>Timelines &amp; Scheduling</h3>
+              <p>Rigid scheduling protocols align with GC build orders. We share BIM/CAD submittals to prevent site installation clashes.</p>
+            </div>
+
+            <div class="trade-card">
+              <div class="trade-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+              </div>
+              <h3>Code Compliance</h3>
+              <p>All exterior finishes use low-reflectivity indices and earth-toned materials satisfying Sedona’s strict Design Review Board.</p>
+            </div>
+          </div>
+
+          <div class="trade-partners-copy">
+            <p class="technical-tag">B2B TRADE PLATFORM</p>
+            <h2>Architect &amp; Builder Integration</h2>
+            <p class="lead-text">
+              We act as technical sub-consultants for top architects, builders, and interior designers.
+            </p>
+            <p>
+              Our shop integrates directly with firms like **Hamman Custom Homes, Tierra Verde Builders, SenHoma, and Janet Brooks Design**. We speak your language: load tolerances, weatherproofing, and strict code compliance.
+            </p>
+            <p>
+              We provide full parametric support, DWG/CAD submittals, and material samples to ensure a smooth sign-off process before fabrication begins.
+            </p>
+            <div style="margin-top: 2rem;">
+              <a href="#" class="btn btn-accent open-survey-btn">Open B2B Trade Portal</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. GEOGRAPHIC COVERAGE & MAP -->
+      <section id="map-section" class="cad-overlay-section" aria-labelledby="map-heading">
+        <div class="container-inner map-layout">
+          <div class="map-copy">
+            <p class="technical-tag">REGIONAL ACCESS</p>
+            <h2 id="map-heading">Built for the High Desert</h2>
+            <p class="lead-text">
+              Providing professional delivery and structural installation in Arizona's most exclusive enclaves.
+            </p>
+            <p>
+              We bypass lower-value rural regions to focus resources entirely on the luxury residential corridors of the Verde Valley and Maricopa County.
+            </p>
+            
+            <div class="region-pills" aria-label="Target Service Areas">
+              <span class="region-pill active">Paradise Valley</span>
+              <span class="region-pill active">North Scottsdale</span>
+              <span class="region-pill active">Carefree</span>
+              <span class="region-pill active">Cave Creek</span>
+              <span class="region-pill active">Uptown Sedona</span>
+              <span class="region-pill">Prescott</span>
+            </div>
+          </div>
+
+          <!-- CAD Minimalist Service Map -->
+          <div class="map-visual" aria-hidden="true">
+            <svg viewBox="0 0 500 300">
+              <!-- Service Area Region boundary -->
+              <path d="M 50 200 L 150 80 L 350 40 L 450 150 L 380 250 L 120 280 Z" />
+              <!-- Topographic/contour grid lines -->
+              <path d="M 80 180 C 180 120, 250 90, 380 70" stroke="rgba(182, 122, 50, 0.2)" stroke-width="0.5" fill="none" />
+              <path d="M 100 240 C 220 180, 280 160, 420 120" stroke="rgba(182, 122, 50, 0.15)" stroke-width="0.5" fill="none" />
+              
+              <!-- Hotspots -->
+              <g id="hotspots">
+                <!-- Sedona -->
+                <circle cx="160" cy="100" r="5" />
+                <text x="172" y="104">Sedona</text>
+
+                <!-- Prescott -->
+                <circle cx="90" cy="220" r="5" />
+                <text x="102" y="224">Prescott</text>
+
+                <!-- Carefree / Cave Creek -->
+                <circle cx="320" cy="180" r="5" />
+                <text x="332" y="184">Carefree</text>
+
+                <!-- North Scottsdale -->
+                <circle cx="360" cy="210" r="5" />
+                <text x="372" y="214">N. Scottsdale</text>
+
+                <!-- Paradise Valley -->
+                <circle cx="340" cy="240" r="5" />
+                <text x="352" y="244">Paradise Valley</text>
               </g>
             </svg>
           </div>
@@ -1121,15 +595,169 @@
       </section>
     </main>
 
+    <!-- Site Footer -->
     <footer class="site-footer">
-      <div class="footer-inner">
-        <img class="footer-logo" src="BlackDogFabrication_Logo.jpg" alt="Black Dog Fabrication" />
-        <span>Prescott, Verde Valley, Sedona, and Northern Arizona</span>
-        <div class="socials">
-          <a href="#" aria-label="Instagram">Instagram</a>
-          <a href="#" aria-label="Facebook">Facebook</a>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 862.96 424.29">
+            <defs>
+              <style>
+                .cls-1 {
+                  fill: #1f2937;
+                }
+              </style>
+            </defs>
+            <polygon class="cls-1" points="852.49 297.67 816.72 245.18 816.53 297.65 807.03 297.7 807.05 244.97 816.19 244.5 807.26 231.1 817.34 230.98 853.46 283.91 853.59 230.94 862.93 230.98 862.96 297.36 852.49 297.67"/>
+            <polygon class="cls-1" points="683.35 297.46 673.74 297.67 673.77 253.58 681.32 239.59 655.48 239.52 655.55 230.94 701.77 230.92 701.8 239.56 683.33 239.56 683.35 297.46"/>
+            <g>
+              <path class="cls-1" d="M800.18,173.48l-25.05-.17-.19-8.34h35.15c1.29,12.03-3.02,23.19-12.55,30.69-8.11,6.86-18.72,8.97-29.3,7.37-17.59-3.17-30.07-18.52-28.56-36.11.82-17.58,15.46-31.54,33.6-31.9,12.26-.65,23.59,4.51,30.75,14.33l-7.91,5.61c-5.55-7.74-13.97-11.84-23.71-10.94-12.75,1-22.43,11.47-23.07,23.73-.69,12.71,8.18,24.38,20.94,26.44,13.8,2.18,26.61-5.64,29.9-20.72Z"/>
+              <path class="cls-1" d="M801.93,264.51c0,19.33-15.66,35-34.97,35s-34.97-15.67-34.97-35,15.66-35,34.97-35,34.97,15.67,34.97,35ZM792.43,264.57c0-14.08-11.41-25.5-25.48-25.5s-25.48,11.42-25.48,25.5,11.41,25.5,25.48,25.5,25.48-11.42,25.48-25.5Z"/>
+              <path class="cls-1" d="M736.65,169.23c0,19.32-15.65,34.99-34.96,34.99s-34.96-15.67-34.96-34.99,15.65-34.99,34.96-34.99,34.96,15.67,34.96,34.99ZM727.16,169.25c0-14.08-11.41-25.5-25.48-25.5s-25.48,11.42-25.48,25.5,11.41,25.5,25.48,25.5,25.48-11.42,25.48-25.5Z"/>
+              <path class="cls-1" d="M359.29,198.87c-3.82,1.82-7.78,2.94-11.85,3.73l-23.9-.1-.07-52.84,7.4-13.77c7.63-.62,15.1-.36,21.99,2.75,5.15,2.76,8.21,7.6,8.69,12.87.88,5.88-1.01,11.17-5.48,15.64,7.43,3.05,11.55,9.47,11.01,17,.14,6.11-2.73,10.92-7.78,14.71ZM343.48,164.5c5.5-1.43,8.94-5.35,8.41-10.46.24-5.15-3.75-8.44-9.05-9.47l-10.01-.28.07,20.59,10.58-.38ZM349.23,193.68c5.39-1.84,8.81-5.55,8.21-10.7.18-4.84-3.49-7.77-8.43-9.32l-16.18-.63.07,21.02,16.34-.38Z"/>
+              <path class="cls-1" d="M462.47,281.09c-.66,9.33-7.98,14.36-16.47,16.39l-26.92.3v-53.13s7.33-13.44,7.33-13.44c5.78-.63,11.8-.28,17.67.96,6.35,1.84,10.94,6.57,12.39,11.73,1.61,7.11.56,13.38-5.02,18.52,7.77,3.31,12.08,10.03,11.01,18.67ZM444.08,257.91c4.66-4.7,4.42-11.65.05-15.98-5.03-2.45-10.32-2.75-15.87-2.05l.11,20.21c5.55.39,10.53-.16,15.71-2.18ZM443.83,289.22c5.85-1.64,9.71-4.95,8.99-10.57.54-5.08-3.42-8.1-8.57-9.78l-15.97-.33.07,20.97,15.48-.3Z"/>
+              <path class="cls-1" d="M654.35,193.29c-6.08,5.8-13.2,8.09-21.16,9.21l-24.8.11-.05-53.08,7.5-13.7c8.54-.37,16.41-.38,24.38,1.32,13.14,3.73,22.27,14.01,23.28,27.66,1.21,10.44-1.66,20.76-9.16,28.49ZM653.8,168.48c.38-13.36-9.61-23.09-22.2-24.16l-13.9-.14v49.74s14.8-.23,14.8-.23c12.84-1.63,22.22-11.57,21.3-25.2Z"/>
+              <path class="cls-1" d="M501.13,297.83l-15.16-28.97-9.56-.19-.1,29.06-9.12-.11.02-53.02,7.34-13.4c7.21-.56,14.63-.56,21.7.96,7.61,2.52,12.91,8.22,12.84,16.31.98,9.03-4.48,16.56-13.35,19.09l15.74,30.03-10.34.23ZM493.6,259.36c4.94-2.55,6.6-6.81,5.71-11.93-.63-3.83-4.35-6.77-8.93-7.72l-14.06-.09.05,20.73c5.86.24,11.35.02,17.23-.99Z"/>
+              <path class="cls-1" d="M556.35,280.21c5.79,7.21,13.68,10.51,22.58,9.39,7.7-.27,13.88-4.46,18.59-10.7l8.05,5.29c-7.44,10.48-19.75,15.69-32.63,14.57-17.95-1.44-31.99-16.17-31.87-33.79-.54-18,13.49-33.1,31.7-34.67,12.99-1.03,25.49,3.95,32.79,14.63l-8.07,5.32c-5.96-8.37-14.99-12.08-25.09-10.63-8.87.89-15.99,7.34-19.34,14.34-3.89,9.05-2.86,18.77,3.28,26.25Z"/>
+              <polygon class="cls-1" points="558.99 169.01 586.06 202.18 574.34 202.56 547 169.34 546.74 202.6 537.39 202.41 537.37 135.89 546.76 135.68 546.87 169.07 574.51 135.58 586.31 135.89 558.99 169.01"/>
+              <path class="cls-1" d="M479.63,161.55c-3.78,12.67,2.16,25.04,13.05,30.54,11.68,5.13,25,2.28,32.48-8.8l7.96,5.77c-7.37,9.89-18.23,14.98-30.52,14.46-18.79-.45-33.77-15.14-33.82-33.43-.81-18.71,13.94-34.27,32.99-35.07,12.52-.65,24.14,4.27,31.46,14.43l-8.12,5.54c-6.18-8.69-15.27-12.18-25.65-10.68-8.51,1.36-16.7,7.62-19.83,17.25Z"/>
+              <polygon class="cls-1" points="422.01 202.58 412.12 202.42 432.34 149.46 442.14 149.66 432.69 174.69 452.51 174.63 437.73 135.85 447.62 135.73 473.05 202.33 463.24 202.63 455.87 183.31 429.39 183.27 422.01 202.58"/>
+              <polygon class="cls-1" points="615.42 297.56 605.44 297.58 625.64 244.66 635.45 244.82 625.98 270.06 645.84 270.17 631 231.15 640.84 230.92 666.3 297.55 656.32 297.61 649.14 278.56 622.66 278.55 615.42 297.56"/>
+              <path class="cls-1" d="M363.37,297.58l-9.92-.11,19.95-52.44c3.03-.52,6.27-.48,9.95-.07l-9.47,25.1,19.91.11-14.88-39.05,9.85-.22,25.45,66.6-9.85.24-7.34-19.18h-26.47s-7.18,19.02-7.18,19.02Z"/>
+              <polygon class="cls-1" points="357.33 259.66 357.4 267.89 332.97 267.86 332.95 297.63 323.5 297.63 323.51 244.76 331.1 230.98 360.41 230.91 360.44 239.57 333 239.58 332.91 259.61 357.33 259.66"/>
+              <polygon class="cls-1" points="542.82 297.64 514.01 297.64 513.96 289.42 523.74 289.39 523.77 239.84 514.04 239.37 514.12 230.93 542.8 230.89 542.86 239.51 533.08 239.6 533.08 289.39 542.85 289.42 542.82 297.64"/>
+              <polygon class="cls-1" points="733.37 297.64 704.83 297.64 704.69 289.49 714.46 289.24 714.48 239.64 704.56 239.41 704.82 230.91 733.33 230.9 733.4 239.54 723.65 239.5 723.63 289.37 733.38 289.42 733.37 297.64"/>
+              <polygon class="cls-1" points="408.56 193.93 408.62 202.59 379.16 202.57 371.64 188.84 371.6 135.84 381.14 135.64 381.14 193.78 408.56 193.93"/>
+              <g>
+                <path class="cls-1" d="M310.85,392.95c.05,4.88-2.46,7.95-6,10.71-6.79,3.56-14.04,6.66-21.33,8.98-6.47.88-11.41-1.43-14.14-6.97-5.4-8.88-14.12-13.76-24.56-12.28l-12,2.34c-11.29-1.33-20.2,5.83-22.65,16.66-1.76,7.04-6.71,11.58-14.12,11.89-7.09-.24-14.26-1.21-21.21-2.75-5.23-1.63-8.73-5.07-9.82-10.48l-1.64-11.97c-1.22-5.48-5.16-9.98-10.43-12.03l-19.9-8.17c-6.98-3.4-14.87-1.98-20.34,3.54l-9.43,6.77c-4.33.29-7.69-.23-11.67-1.83l-16.88-12.78c-2.65-3.53-3.78-6.73-3.63-11.19l4.04-10.51c3.7-7.48,2.02-15.76-3.93-21.51l-10.66-14.17c-2.92-4.15-6.83-6.51-11.75-7.88l-12.74,1.03c-6.51,2.36-12.63-1.01-15.99-6.65-3.31-6.72-5.93-13.43-8.34-20.58-.06-4.08.58-7.15,2.52-10.5l8.09-6.47c6.9-3.85,10.05-11.41,8.64-19.24l-2.76-19.62c-.58-8.79-6.86-15.12-15.26-16.84-7.38-1.14-12.07-6.54-12.54-14.09-1.42-8.37.98-16.58,3.71-24.64,1.56-2.95,3.68-4.89,6.66-6.53l12.14-1.52c7.01-.1,12.69-4.93,14.62-11.62,1.92-5.95,4.21-11.46,7.07-16.92,4.35-8.71,2.3-18.37-4.68-24.91-5.73-4.64-6.96-11.48-3.5-18.11,4.1-5.89,8.54-11.63,13.19-17.12,3.79-3.53,7.92-5.03,12.97-3.61l10.36,4.17c6.38,3.32,13.88,1.62,18.66-3.66l14.76-10.98c6.34-3.86,9.12-10.91,8.35-18.24l-1.51-8.85c-.6-4.92,1.18-8.8,4.81-12,4.77-2.95,9.77-5.27,15.07-7.38,4.91-2.1,9.78-3.2,15.1-2.27,4.76,2.67,7.97,6.47,10.92,10.88,4.73,6.47,12.03,9.96,19.85,7.4l16.17-2.19c9.78.32,16.77-6.33,18.8-15.63,1.42-6.42,5.58-11.27,12.31-12,10.57-1.88,21.3.43,30.5,5.88,2.84,3.87,3.56,8.22,3.94,12.94-.17,6.73,2.15,12.83,7.81,16.45l25.62,10.39c5.11,1.83,10.47,1.22,14.74-2.23l11.87-8.23c3.93-1.72,7.57-1.34,11.46.56l16.47,12.35c4.93,4.78,5.9,10.66,3.67,17.17l-6.23,11.42c-2.22,3.55-3.41,7.08-3.8,11.5l-2.28,2.66-3.01-2.02c-2.89-8.45-1.69-16.6,2.54-24.29,2.33-3.75,1.35-8.13-2.53-10.32l-4.9-3.94c-3.25-4.14-8.53-4.29-12.46-.74-8.46,8.92-21.02,11.65-32.22,6.06l-20.95-8.62c-11.08-4.37-17.76-14.32-17.27-26.16,0-4.65-2.8-8.34-7.61-8.52l-9.01-1.29c-3.44-.71-6.45,1.5-7.57,4.85-1.67,4.5-3.74,9.07-6.13,13.35,2.79,2.5,5.49,5.52,7.62,8.64l7.34,15.46c23.17,6.04,45.96,13.41,68.2,22.84,7.14,3.42,14.21,5.8,20.42,10.92-14.15-1.8-26.06-6.93-38.68-11.68-9.65-3.92-18.84-7.8-28.93-10.32l-18.26-5.27c4.49,12.69,8.16,25.2,10.81,38.32,1.36,8.26,1.88,15.69.8,24.25l9.89,8.88c-3.16,7.13-4.64,13.81-3.36,21.84l40.76,20.45c4.92,3.06,7.64,7.32,7.04,13.26-.14,11.53-4.78,22-10.73,31.72-2.35,4.75-5.57,8.39-10.51,10.59-11.49.77-22.62.4-34.1-1.36-8.97-1.2-17.48-1.88-26.52-1.66-9.03.06-17.98-.23-26.54-1.93-2.37-2.62-4.72-4.01-8.06-4.64-.01,4.93,3.42,7.73,7.74,8.62,8.45.98,16.64,1.25,25.27,1.25,14.66-.48,28.44.46,43.36,2.7l-1.78,14.9,11.38,23.37,16.24,24.74c12.74,17.6,19.38,37.83,19.19,59.62l.86,12.92c2.88,7.67,3.69,15.96,2.49,24.63ZM209.91,51.39l2.15-15.81c-4.27,1.89-8.03,3.12-12.4,3.72l-23.3,3.22c-11.5,1.41-22.14-4.28-27.77-14.43l-4.09-4.76c-7.64.98-12.88,3.54-18.97,7.92l-.25,6.34c3.08,8.39,1.47,17.46-3.19,24.37,3.62,2.91,6.34,5.35,9.63,8.57,24.18-13.07,50.76-19.09,78.21-19.14ZM224.56,49.03c4.17,8.51,7.58,16.53,10.42,25.29,3.79,12.01,6.04,24.01,5.92,36.7.23,3.68,1.47,6.69,4.63,8.84.63-5.01.62-9.41.36-14.57-2.91-17.11-7.27-33.58-14.21-49.4-3.41-7.53-7.18-14.22-14.33-19.46-2.24,6.02-2.62,11.49-3.05,17.55-.01,15.01.92,29.67,2.68,44.44,1.08,2.84,1.53,5.68,4.91,6.41-3.44-13.11-4.82-25.49-4.8-38.6-.11-8.42-1.01-16.12,1.55-24.27l5.91,7.07ZM199.67,101.64l4.46-12.96,4.84-31.76c-25.74,1.24-49.87,7.8-72.16,20.15l27.14,32.39c11.64-4.92,22.71-6.72,35.73-7.83ZM233.21,233.65l-27.75,5.31c-8.46,1.6-16.76,2.1-25.22,1.14-16.51-2.56-29.29-14.47-31.79-31.04-.53-7.05-.17-13.83.73-20.85l4.44-27.7c1.62-7.46,4.04-14.38,8.52-20.49,2.11-3.21,2.07-6.88.73-10.5l-15.7-27.71c-7.74-12.3-16.04-23.69-26.23-33.91-2.34-1.68-4.59-2.44-7.13-.99-1.58,10.33-1.24,20.08.14,30.45l6.56,44.77c1.15,7.09,3.17,13.66,6.92,19.55,4.42,6.78,10.6,11.63,18.8,12.51,2.18.75,3.39,2.67,2.87,5-3.22,8.92-5.17,17.99-4.58,27.33.93,10.54,5.33,19.37,13.4,26.12,9.46,8.49,21.82,11.67,34.73,11.73,11.16-.54,21.63-3.18,31.93-7.28l8.62-3.45ZM58.31,131.32c-1.58,4.91-3.08,8.52-5.36,13.2.21,1.36,1.27,3.06,2.27,4.05,1.98.31,3.74.05,4.97-1.03,3.85-7.9,7.47-14.69,11.9-22.09,10.5-15.16,22.7-28.44,37.09-39.82l-1.07-11.31-14.09,10.4c-8.63,5.43-18.69,5.7-27.57.6-3.4-2.07-7.77-2.48-10.61.57l-7.47,10.25c-1.79,2.47-1.13,5.74,1,7.85,7.86,6.95,10.95,16.69,8.94,27.34ZM101.27,304.46l18.94-82.52c3.79-15.41,6.91-29.97,9.94-45.81-7.3-7.39-11.24-15.6-13.23-25.75l-7.23-54.32c-23.66,21.12-39.93,48.35-47.56,78.88-4.12,14.91-5.1,29.12-4.63,44.74,1.98,36.67,16.61,71.38,41.35,98.38,1.53-4.91,2.14-8.62,2.41-13.61ZM250.91,146.98l-2.69,3.56c-5.65-3.95-7.91-10.52-6.02-17.09l10.42.59-.32-3.59-3.64-.62c-3.36.64-5.98,1.22-8.2,3.4-1.17,6.65-.16,12.54,3.53,18.05l8.05,2.32-3.22-2.86,2.43-.84-.34-2.93ZM248.3,140.88l-2.27-1.89-1.91,1.38.83,2.01,3.34-1.5ZM209.02,152.1l7.29,9.17c1.6,2.05,3.45,4.18,6.77,3.82l-13.4-17.29c-5.22-6.55-13.91-7.48-20.73-2.52-5.9,4.58-10.52,10.2-14.91,16.42l.34,2.26,1.94-.91c5.35-7.31,12.55-12.81,21.16-15.9,4.5-.82,8.63,1.17,11.54,4.95ZM196.61,156.71l6.05-3.44c-3.43-.66-6.47-.38-9.42,1.61l3.37,1.83ZM182.42,165.43l11.67,5.15c4.82,2.01,10.04,1.97,14.44-.99,1.86-2.8,2.35-6.11,1.49-9.78-3.52,4.87-8.49,7.02-14.31,5.23l-7.48-2.99c-2.72-1.24-5.74.55-5.8,3.37ZM263.19,221.6c6.44-4.16,12.45-9.06,17.17-15.83-.6-3.98-3.1-6.87-6.5-8.84l-7.94-7.4c-.96-3.25-.77-5.41.96-8.23l15.15-9c-6.8.2-12.51,3.57-16.79,8.14-3.64,3.97-3.15,8.84.66,12.45,3.29,3.9,7.01,6.84,11.81,9.08,1.49,1.77.84,4.6-1.03,6.12l-14.64,12.97c-1.41.6-1.41,1.15.56.75l.61-.19ZM263.48,222.78c-2.49.62-4.55.62-8.5.67,2.55,1.93,5.83,1.8,8.48.39l18.28-6.81c2.33-.56,4.45-.66,7.47-.52,1.22-.05,2.67-.95,3.42-2.14l-2.07-2.77-8.26-6.88c8.62-3.71,15.57-10.31,16.32-19.76l-6.84,12.43-8.46,4.53-1.99,3.5,2.15,2.66,7.55,6.64c-6.6-.71-11.29-.72-16.27,2.87-3.53,1.99-7.28,3.71-10.88,4.83l-.42.36ZM161.51,362.51l-15.64-13.52c-10.02-10.3-17.87-22.17-23.92-35.4l-1.93-1.52-.89,2.36c.39,7.7,1.64,14.98,3.5,22.44,3.38,7.63,6.9,14.59,11.38,21.69l27.5,3.95Z"/>
+                <path class="cls-1" d="M159.45,139.3c-6.79,9.22-8.73,19.54-9.93,30.77-6.88-.34-11.87-4.08-16.3-8.56-4.08-5.11-6.5-11.02-8.31-17.49l-7.87-41.02c-1.2-10.26-1.93-19.97-1.36-30.08l1.39-2.9,3.26.75c5.72,6.69,10.92,13.07,15.94,20.27l23.46,38.38c1.14,3.12.98,6.51-.3,9.88Z"/>
+              </g>
+            </g>
+          </svg>
+          <p>Bespoke architectural fabrication and engineering. Formed with precision, built to outlast the ages.</p>
+        </div>
+        <div>
+          <h4 class="footer-title">COMPONENTS</h4>
+          <ul class="footer-links">
+            <li><a href="pivot-doors.html">Pivot Doors</a></li>
+            <li><a href="dining-tables.html">Dining Tables</a></li>
+            <li><a href="geometric-credenzas.html">Geometric Credenzas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">COLLECTIVE</h4>
+          <ul class="footer-links">
+            <li><a href="#artisan">Faceless Artisan</a></li>
+            <li><a href="#trade-partners">B2B Trade Portal</a></li>
+            <li><a href="#tax-investment">Tax Mitigation</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4 class="footer-title">WORKSHOP</h4>
+          <p>Verde Valley, Northern Arizona</p>
+          <p>Inquiries: <span style="font-family: var(--font-technical); color: var(--accent-brass);">iam@elisayers.com</span></p>
+          <p>Tel: <span style="font-family: var(--font-technical);">(520) 535-3970</span></p>
         </div>
       </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Black Dog Fabrication &amp; Engineering. All rights reserved.</span>
+        <span>CAD-REF: PV-AZ-STR-2026</span>
+      </div>
     </footer>
+
+        <!-- STICKY LEAD QUALIFICATION SURVEY DRAWER -->
+    <div id="surveyModal" class="survey-modal-overlay" aria-modal="true" role="dialog" aria-labelledby="survey-title">
+      <div id="surveyDrawer" class="survey-drawer">
+        <div class="survey-header">
+          <div>
+            <h2 id="survey-title" style="font-size: 1.25rem;">Request a CAD Review & Consultation</h2>
+            <p style="font-family: var(--font-technical); font-size: 0.6rem; color: var(--text-light); letter-spacing: 0.05em; margin: 0.2rem 0 0;">SYSTEM STATUS: ONLINE</p>
+          </div>
+          <button id="closeSurveyBtn" class="survey-close-btn" aria-label="Close Consultation Panel">Close [X]</button>
+        </div>
+
+        <div class="survey-body">
+          <form id="leadForm" class="lead-form-container">
+            <!-- Project Scope (Dropdown) -->
+            <div class="survey-field">
+              <label for="projectScope">Project Scope</label>
+              <select id="projectScope" required>
+                <option value="" disabled selected>Select Scope...</option>
+                <option value="New Custom Build">New Custom Build</option>
+                <option value="Large Renovation">Large Renovation</option>
+                <option value="Single Furnishing">Single Furnishing</option>
+              </select>
+            </div>
+
+            <!-- Dimensional Context (Text input) -->
+            <div class="survey-field">
+              <label for="dimensions">Dimensional Context</label>
+              <input type="text" id="dimensions" placeholder="Enter rough dimensions or architectural bounds" required />
+            </div>
+
+            <!-- Financial Alignment (Dropdown) -->
+            <div class="survey-field">
+              <label for="budget">Financial Alignment</label>
+              <select id="budget" required>
+                <option value="" disabled selected>Select Alignment...</option>
+                <option value="$10k–$25k">$10k–$25k</option>
+                <option value="$25k–$50k">$25k–$50k</option>
+                <option value="$50k+">$50k+</option>
+              </select>
+            </div>
+
+            <!-- Trade Partner Status (Checkbox) -->
+            <div class="survey-field checkbox-field" style="display: flex; align-items: center; gap: 0.75rem; margin: 1.5rem 0;">
+              <input type="checkbox" id="tradePartner" name="tradePartner" value="Trade Partner" style="width: auto; margin: 0;" />
+              <label for="tradePartner" style="margin: 0; font-size: 0.85rem; font-family: var(--font-body); cursor: pointer;">I am an Architect / Custom Builder / Designer</label>
+            </div>
+
+            <!-- Contact Details -->
+            <div class="survey-field">
+              <label for="leadName">Name</label>
+              <input type="text" id="leadName" placeholder="Your Name" required />
+            </div>
+
+            <div class="survey-field">
+              <label for="leadEmail">Email</label>
+              <input type="email" id="leadEmail" placeholder="Your Email" required />
+            </div>
+
+            <div class="survey-field">
+              <label for="leadPhone">Phone</label>
+              <input type="tel" id="leadPhone" placeholder="Your Phone Number" required />
+            </div>
+
+            <div class="survey-field">
+              <label for="leadLocation">Site Location</label>
+              <input type="text" id="leadLocation" placeholder="Project Site Location" required />
+            </div>
+
+            <div class="survey-footer" style="padding: 1.5rem 0 0; border-top: 1px solid var(--border-light); margin-top: 1.5rem;">
+              <button type="submit" class="btn btn-accent" style="width: 100%; text-align: center; justify-content: center;">Submit Parameters for CAD Review</button>
+            </div>
+          </form>
+
+          <!-- Confirmation Message (Hidden initially) -->
+          <div id="surveySuccess" class="survey-success-container" style="display: none; padding: 2.5rem 0; text-align: center;">
+            <div class="success-icon" style="font-size: 3rem; color: var(--accent-copper); margin-bottom: 1.5rem;">&checkmark;</div>
+            <h3 style="font-family: var(--font-header); font-size: 1.5rem; margin-bottom: 1rem;">Parameters Submitted</h3>
+            <p style="font-family: var(--font-body); font-size: 0.95rem; line-height: 1.6; margin-bottom: 2rem;">
+              Your architectural parameters have been logged and assigned to a master engineer for structural review.
+            </p>
+            <div class="lead-id-box" style="background: var(--bg-secondary); border: 1px solid var(--border-light); padding: 1rem; font-family: var(--font-technical); margin-bottom: 2.5rem;">
+              <span style="font-size: 0.65rem; color: var(--text-light); display: block; margin-bottom: 0.25rem; text-transform: uppercase;">Lead Verification Code</span>
+              <span id="leadIdVal" style="font-size: 1.15rem; color: var(--accent-copper); font-weight: bold; letter-spacing: 2px;">BDF-XXXXX</span>
+            </div>
+            <button id="successCloseBtn" class="btn btn-outline" style="width: 100%; text-align: center; justify-content: center;">Return to Project</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<!-- GSAP CDN Animation Suite -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Custom Interaction Script -->
+    <script src="js/main.js"></script>
   </body>
 </html>
