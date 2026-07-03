@@ -579,7 +579,7 @@ p {
 }
 
 /* --- "STRATEGIC CAPITAL INVESTMENTS" SECTION (Tax calculator) --- */
-.tax-investment-layout {
+.project-planning-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 5rem;
@@ -784,6 +784,46 @@ input[type="range"].calc-slider::-webkit-slider-thumb:hover {
   opacity: 0.35;
 }
 
+.artisan-visual-stack {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.story-placeholder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.story-placeholder-card {
+  min-height: 180px;
+  padding: 1.5rem;
+  border: 1px dashed rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.story-placeholder-card h3 {
+  color: var(--text-white);
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.story-placeholder-card p {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+.story-placeholder-tag {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-family: var(--font-technical);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+}
+
 /* --- B2B TRADE PARTNERS SECTION --- */
 .trade-partners-layout {
   display: grid;
@@ -824,6 +864,52 @@ input[type="range"].calc-slider::-webkit-slider-thumb:hover {
   font-size: 0.9rem;
   color: var(--text-secondary);
   line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.planning-card {
+  background: var(--bg-darker);
+  border: 1px solid var(--accent-brass);
+  padding: 2.5rem;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.planning-card-label {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  font-family: var(--font-technical);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+}
+
+.planning-checklist {
+  display: grid;
+  gap: 1rem;
+}
+
+.planning-check-item {
+  padding: 1rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.planning-check-item:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.planning-check-item h3 {
+  color: var(--text-white);
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.planning-check-item p {
+  color: var(--text-light);
   margin-bottom: 0;
 }
 
@@ -1036,6 +1122,80 @@ input[type="range"].calc-slider::-webkit-slider-thumb:hover {
   flex: 1;
   overflow-y: auto;
   padding: 3rem 2.5rem;
+}
+
+.survey-intro {
+  margin-bottom: 1.5rem;
+}
+
+.survey-helper {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+.survey-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.survey-fieldset {
+  margin: 1.25rem 0 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border-light);
+  background: rgba(17, 24, 39, 0.02);
+}
+
+.survey-fieldset legend {
+  padding: 0 0.35rem;
+  font-family: var(--font-technical);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.survey-checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.survey-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border-light);
+  background: var(--bg-primary);
+  cursor: pointer;
+}
+
+.survey-check-item input {
+  margin-top: 0.2rem;
+  accent-color: var(--accent-copper);
+}
+
+.survey-check-item span {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.survey-status {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(182, 122, 50, 0.25);
+  background: rgba(182, 122, 50, 0.06);
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.survey-success-note {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
 }
 
 .survey-step {
@@ -1278,7 +1438,7 @@ input[type="range"].calc-slider::-webkit-slider-thumb:hover {
 /* --- RESPONSIVENESS --- */
 @media (max-width: 1024px) {
   .hero-container,
-  .tax-investment-layout,
+  .project-planning-layout,
   .artisan-layout,
   .trade-partners-layout,
   .map-layout {
@@ -1309,6 +1469,12 @@ input[type="range"].calc-slider::-webkit-slider-thumb:hover {
   .nav-menu, .header-cta {
     display: none;
   }
+
+  .story-placeholder-grid,
+  .survey-field-grid,
+  .survey-checklist {
+    grid-template-columns: 1fr;
+  }
   
   .portfolio-grid {
     grid-template-columns: 1fr;
@@ -1335,35 +1501,35 @@ input[type="range"].calc-slider::-webkit-slider-thumb:hover {
 }
 
 /* --- Dark Charcoal Theme for Strategic Capital Investments Section --- */
-#tax-investment {
+#project-planning {
   background-color: var(--bg-dark) !important;
   color: var(--text-white) !important;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-#tax-investment .technical-tag {
+#project-planning .technical-tag {
   color: var(--accent-brass) !important;
 }
 
-#tax-investment h2,
-#tax-investment p,
-#tax-investment .lead-text {
+#project-planning h2,
+#project-planning p,
+#project-planning .lead-text {
   color: var(--text-white) !important;
 }
 
-#tax-investment .svg-cad-canvas line,
-#tax-investment .svg-cad-canvas rect,
-#tax-investment .svg-cad-canvas circle {
+#project-planning .svg-cad-canvas line,
+#project-planning .svg-cad-canvas rect,
+#project-planning .svg-cad-canvas circle {
   stroke: rgba(255, 255, 255, 0.08) !important;
 }
 
-#tax-investment .svg-cad-canvas path.cad-drawing-path {
+#project-planning .svg-cad-canvas path.cad-drawing-path {
   stroke: var(--accent-brass) !important;
   stroke-opacity: 0.25 !important;
 }
 
-#tax-investment .svg-cad-canvas text {
+#project-planning .svg-cad-canvas text {
   fill: var(--accent-brass) !important;
   opacity: 0.5 !important;
 }
